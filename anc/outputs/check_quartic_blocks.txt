@@ -1,0 +1,26 @@
+PASS Wg_n(e) = 1/(n^2-1), Wg_n((12)) = -1/(n(n^2-1)) for S_2
+PASS grade 2: B = mu
+PASS grade 3: B symmetric-circulant (B11 = B22, B12 = B21)
+PASS grade 3: eigenvalues a d^2(D^2-4)/(n^2-4) (symmetric) and a (alternating)
+grade 4: 9 derangements: [(1, 0, 3, 2), (1, 2, 3, 0), (1, 3, 0, 2), (2, 0, 3, 1), (2, 3, 0, 1), (2, 3, 1, 0), (3, 0, 1, 2), (3, 2, 0, 1), (3, 2, 1, 0)]
+PASS change of basis is invertible
+Change of basis P (columns in the derangement order above): Matrix([[1, 0, 1, 1, 0, 0, 0, 0, 0], [0, 1, 0, 0, -1, 0, 0, 1, 0], [0, 1, 0, 0, 0, -1, 0, 0, 1], [0, 1, 0, 0, 0, -1, 0, 0, -1], [1, 0, -1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 1, 1, 1, 0, 0], [0, 1, 0, 0, -1, 0, 0, -1, 0], [0, 1, 0, 0, 1, 1, -1, 0, 0], [1, 0, 0, -1, 0, 0, 0, 0, 0]])
+Symmetry-adapted matrix P^(-1) B P: Matrix([[(D**6*d**4 - 14*D**4*d**2 - D**2*d**4 + 20*D**2*d**2 + 30*D**2 - 6*d**2 - 30)/(D**6*d**6 - 14*D**4*d**4 + 49*D**2*d**2 - 36), (-10*D**3*d**3 + 10*D**3*d + 10*D*d**3 - 10*D*d)/(D**6*d**6 - 14*D**4*d**4 + 49*D**2*d**2 - 36), 0, 0, 0, 0, 0, 0, 0], [(2*D**6*d**4 - 2*D**6*d**2 - 5*D**4*d**4 + 2*D**4*d**2 + 3*D**4 + 3*D**2*d**4 - 18*D**2*d**2 + 15*D**2 + 18*d**2 - 18)/(D**7*d**6 - 14*D**5*d**4 + 49*D**3*d**2 - 36*D), (D**6*d**3 - 15*D**4*d**3 + D**4*d + 44*D**2*d**3 + 5*D**2*d - 30*d**3 - 6*d)/(D**6*d**6 - 14*D**4*d**4 + 49*D**2*d**2 - 36), 0, 0, 0, 0, 0, 0, 0], [0, 0, (D**4*d**2 - 3*D**2*d**2 - 2*D**2 + 2*d**2 + 2)/(D**4*d**4 - 5*D**2*d**2 + 4), 0, (-4*D**2*d**2 + 4*D**2 + 4*d**2 - 4)/(D**5*d**5 - 5*D**3*d**3 + 4*D*d), 0, 0, 0, 0], [0, 0, 0, (D**4*d**2 - 3*D**2*d**2 - 2*D**2 + 2*d**2 + 2)/(D**4*d**4 - 5*D**2*d**2 + 4), 0, (-4*D**2*d**2 + 4*D**2 + 4*d**2 - 4)/(D**5*d**5 - 5*D**3*d**3 + 4*D*d), 0, 0, 0], [0, 0, (-D**3*d**2 + D**3 + D*d**2 - D)/(D**4*d**4 - 5*D**2*d**2 + 4), 0, (D**4*d**2 - 3*D**2*d**2 - 2*D**2 + 2*d**2 + 2)/(D**4*d**5 - 5*D**2*d**3 + 4*d), 0, 0, 0, 0], [0, 0, 0, (-D**3*d**2 + D**3 + D*d**2 - D)/(D**4*d**4 - 5*D**2*d**2 + 4), 0, (D**4*d**2 - 3*D**2*d**2 - 2*D**2 + 2*d**2 + 2)/(D**4*d**5 - 5*D**2*d**3 + 4*d), 0, 0, 0], [0, 0, 0, 0, 0, 0, (D**4*d - 5*D**2*d + 4*d)/(D**4*d**4 - 5*D**2*d**2 + 4), 0, 0], [0, 0, 0, 0, 0, 0, 0, (D**4*d - 5*D**2*d + 4*d)/(D**4*d**4 - 5*D**2*d**2 + 4), 0], [0, 0, 0, 0, 0, 0, 0, 0, (D**4*d - 5*D**2*d + 4*d)/(D**4*d**4 - 5*D**2*d**2 + 4)]])
+PASS B is block diagonal (2 + 4 + 3) in the symmetry-adapted basis
+PASS 2-dim block: det(t - K) = a^2 F(t/a)
+PASS 4-dim block: det = a^4 G(t/a)^2
+PASS 3-dim block: det = (t - a delta)^3
+PASS grade 4: det(t - B) = a^9 F(t/a) G(t/a)^2 (t/a - delta)^3 identically in Q(d,D)[t]
+PASS tr K = a(1+b+e)
+PASS det K = a^2 b
+PASS zero-sum block S equals the displayed matrix
+PASS odd scalar = a delta
+PASS F(0) = b and F(1) = -e
+PASS G(1) = 2(d-1)^2(d+1)/(d(n^2-4))
+PASS 2 - tau = (d-1)(n^2+2d^2+4d-2)/(d(n^2-4))
+PASS (n^2-4) - d(D^2-4) = (d-1)(dD^2+4)  [so delta < 1]
+PASS tau^2 - 4 delta = (S11-S22)^2/a^2 + 4 S12 S21/a^2 [real roots of G]
+PASS D=2: action on (Tr x^2)^2 is K11 + K12/2 = (15*d + 15)/((2*d + 3)*(8*d**2 - 2)) = larger root a(1+e)
+PASS D=3: action on (Tr x^2)^2 is K11 + K12/2 = (80*d + 40)/((3*d + 2)*(27*d**2 - 3)) = larger root a(1+e)
+
+failures = 0

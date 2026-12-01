@@ -1,0 +1,29 @@
+PASS (1) d=2 D=2: E|Mx|^2 = 0.39775 +- 0.00165  vs mu = 0.40000
+PASS (1) d=2 D=3: E|Mx|^2 = 0.45671 +- 0.00120  vs mu = 0.45714
+PASS (1) d=3 D=3: E|Mx|^2 = 0.29948 +- 0.00089  vs mu = 0.30000
+PASS (1) d=2 D=4: E|Mx|^2 = 0.47503 +- 0.00097  vs mu = 0.47619
+PASS (2) D=2 d=2: E g^1.0 = 0.60127 +- 0.00100 vs phi_d(1.0) = 0.60000
+PASS (2) D=2 d=2: E g^2.0 = 0.40150 +- 0.00117 vs phi_d(2.0) = 0.40000
+PASS (2) D=2 d=2: E g^4.0 = 0.21561 +- 0.00106 vs phi_d(4.0) = 0.21429
+PASS (2) D=2 d=2: E g^0.5 = 0.76276 +- 0.00070 vs phi_d(0.5) = 0.76190
+PASS (2) D=2 d=2: E g^-1.0 = 1.99494 +- 0.00695 vs phi_d(-1.0) = 2.00000
+PASS (2) D=2 d=3: E g^1.0 = 0.47717 +- 0.00087 vs phi_d(1.0) = 0.47619
+PASS (2) D=2 d=3: E g^2.0 = 0.25822 +- 0.00086 vs phi_d(2.0) = 0.25714
+PASS (2) D=2 d=3: E g^4.0 = 0.09596 +- 0.00058 vs phi_d(4.0) = 0.09524
+PASS (2) D=2 d=3: E g^0.5 = 0.67764 +- 0.00067 vs phi_d(0.5) = 0.67697
+PASS (2) D=2 d=3: E g^-1.0 = 2.56723 +- 0.00907 vs phi_d(-1.0) = 2.57143
+PASS (3) d=2 D=2: E (Tr (Mx)^2)^2 = 0.21515 +- 0.00106 vs beta = 0.21429
+PASS (3) d=3 D=2: E (Tr (Mx)^2)^2 = 0.09464 +- 0.00058 vs beta = 0.09524
+PASS (3) d=2 D=3: E (Tr (Mx)^2)^2 = 0.23885 +- 0.00082 vs beta = 0.23810
+PASS (3) d=3 D=3: E (Tr (Mx)^2)^2 = 0.10555 +- 0.00043 vs beta = 0.10606
+PASS (3) d=2 D=4: fitted quartic eigenvalues 0.2453, 0.0467; beta = 0.2451
+PASS (4) d=2 D=2: 2*lambda ~ -1.1655 +- 0.0042  (exact 2*lambda = -7/6 at d=D=2)  <  log mu = -0.9163
+PASS (4) d=2 D=3: 2*lambda ~ -0.8645 +- 0.0022  <  log mu = -0.7828
+PASS (4) d=3 D=3: 2*lambda ~ -1.3053 +- 0.0034  <  log mu = -1.2040
+PASS (5) d=D=2: Pinsker lower and chi-square upper bounds hold on all 30000 sampled (circuit, r) pairs
+   sample means E I_r, r=1..10: 6.942e-01 2.806e-01 1.120e-01 4.594e-02 1.838e-02 7.552e-03 2.989e-03 1.180e-03 4.758e-04 1.865e-04
+   successive ratios r=5..10: 0.400 0.411 0.396 0.395 0.403 0.392  (mu = 0.4)
+   median of log(I_r)/r at r=10: -1.017  (typical slope -7/6 = -1.167 up to O(log r / r))
+PASS (5) late successive mean ratios within 0.1 of mu = 2/5 (numerical)
+
+failures = 0

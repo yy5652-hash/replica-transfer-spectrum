@@ -1,0 +1,14 @@
+PASS d=2: exact E g^s = prod_K k/(k+s) for s=1..6, K_d=[3, 4]
+PASS d=3: exact E g^s = prod_K k/(k+s) for s=1..6, K_d=[3, 5, 6, 8]
+PASS d=4: exact E g^s = prod_K k/(k+s) for s=1..6, K_d=[3, 5, 7, 8, 10, 12]
+PASS d=5: exact E g^s = prod_K k/(k+s) for s=1..6, K_d=[3, 5, 7, 9, 10, 12, 14, 16]
+PASS d=6: exact E g^s = prod_K k/(k+s) for s=1..6, K_d=[3, 5, 7, 9, 11, 12, 14, 16, 18, 20]
+PASS Selberg ratio = product formula for real s, d=2..8 (max rel. error 5.05e-40)
+PASS phi_d(2) = mu(d,2) = 3d/(4d^2-1) for d=2..40
+PASS phi_d(4) = beta(d,2) = a(1+e) for d=2..40
+PASS a_2 = 7/6 = 7/6 and v_2 = 25/36 = 25/36
+PASS typical rate -a_d < log phi_d(2) (mean rate) for d=2..40
+   d=2: typical -7/6 = -1.166667,  mean log(2/5) = -0.916291
+PASS power law: s^{2(d-1)} phi_d(s) / prod K_d -> 1 (checked at s=1e8, d=2..8)
+
+failures = 0

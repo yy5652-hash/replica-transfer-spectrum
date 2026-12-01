@@ -1,0 +1,70 @@
+PASS k=2 d=2 D=2 (n=4): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=2 d=2 D=2 (n=4): eigenvalue mu = 2/5 semisimple, multiplicity 1; got (1, 1)
+PASS k=2 d=2 D=2 (n=4): numerically, after removing the listed eigenvalues, max |rest| = 0 < 0.4
+PASS k=2 d=2 D=3 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=2 d=2 D=3 (n=6): eigenvalue mu = 16/35 semisimple, multiplicity 1; got (1, 1)
+PASS k=2 d=2 D=3 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0 < 0.457143
+PASS k=2 d=3 D=2 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=2 d=3 D=2 (n=6): eigenvalue mu = 9/35 semisimple, multiplicity 1; got (1, 1)
+PASS k=2 d=3 D=2 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0 < 0.257143
+PASS k=2 d=3 D=3 (n=9): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=2 d=3 D=3 (n=9): eigenvalue mu = 3/10 semisimple, multiplicity 1; got (1, 1)
+PASS k=2 d=3 D=3 (n=9): numerically, after removing the listed eigenvalues, max |rest| = 0 < 0.3
+PASS k=3 d=2 D=2 (n=4): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=3 d=2 D=2 (n=4): eigenvalue mu = 2/5 semisimple, multiplicity 3; got (3, 3)
+PASS k=3 d=2 D=2 (n=4): k=3 third eigenvalue a = 1/5 semisimple, multiplicity 1; got (1, 1)
+PASS k=3 d=2 D=2 (n=4): numerically, after removing the listed eigenvalues, max |rest| = 0 < 0.2
+PASS k=3 d=2 D=3 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=3 d=2 D=3 (n=6): eigenvalue mu = 16/35 semisimple, multiplicity 3; got (3, 3)
+PASS k=3 d=2 D=3 (n=6): k=3 third eigenvalue a = 8/35 semisimple, multiplicity 1; got (1, 1)
+PASS k=3 d=2 D=3 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0.142857 < 0.228571
+PASS k=3 d=3 D=2 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=3 d=3 D=2 (n=6): eigenvalue mu = 9/35 semisimple, multiplicity 3; got (3, 3)
+PASS k=3 d=3 D=2 (n=6): k=3 third eigenvalue a = 3/35 semisimple, multiplicity 1; got (1, 1)
+PASS k=3 d=3 D=2 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 9.5162e-18 < 0.0857143
+PASS k=3 d=3 D=3 (n=9): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=3 d=3 D=3 (n=9): eigenvalue mu = 3/10 semisimple, multiplicity 3; got (3, 3)
+PASS k=3 d=3 D=3 (n=9): k=3 third eigenvalue a = 1/10 semisimple, multiplicity 1; got (1, 1)
+PASS k=3 d=3 D=3 (n=9): numerically, after removing the listed eigenvalues, max |rest| = 0.0584416 < 0.1
+PASS k=3 d=2 D=4 (n=8): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=3 d=2 D=4 (n=8): eigenvalue mu = 10/21 semisimple, multiplicity 3; got (3, 3)
+PASS k=3 d=2 D=4 (n=8): k=3 third eigenvalue a = 5/21 semisimple, multiplicity 1; got (1, 1)
+PASS k=3 d=2 D=4 (n=8): numerically, after removing the listed eigenvalues, max |rest| = 0.190476 < 0.238095
+PASS k=4 d=2 D=2 (n=4): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=4 d=2 D=2 (n=4): eigenvalue mu = 2/5 semisimple, multiplicity 6; got (6, 6)
+PASS k=4 d=2 D=2 (n=4): beta = 3/14 semisimple, multiplicity 1; got (1, 1)
+PASS k=4 d=2 D=2 (n=4): numerically, after removing the listed eigenvalues, max |rest| = 0.2 < 0.214286
+PASS k=4 d=2 D=3 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=4 d=2 D=3 (n=6): eigenvalue mu = 16/35 semisimple, multiplicity 6; got (6, 6)
+PASS k=4 d=2 D=3 (n=6): beta = 5/21 semisimple, multiplicity 1; got (1, 1)
+PASS k=4 d=2 D=3 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0.228571 < 0.238095
+PASS k=4 d=3 D=2 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=4 d=3 D=2 (n=6): eigenvalue mu = 9/35 semisimple, multiplicity 6; got (6, 6)
+PASS k=4 d=3 D=2 (n=6): beta = 2/21 semisimple, multiplicity 1; got (1, 1)
+PASS k=4 d=3 D=2 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0.0857143 < 0.0952381
+PASS k=4 d=3 D=3 (n=9): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=4 d=3 D=3 (n=9): eigenvalue mu = 3/10 semisimple, multiplicity 6; got (6, 6)
+PASS k=4 d=3 D=3 (n=9): beta = 7/66 semisimple, multiplicity 1; got (1, 1)
+PASS k=4 d=3 D=3 (n=9): numerically, after removing the listed eigenvalues, max |rest| = 0.1 < 0.106061
+PASS k=4 d=2 D=4 (n=8): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=4 d=2 D=4 (n=8): eigenvalue mu = 10/21 semisimple, multiplicity 6; got (6, 6)
+PASS k=4 d=2 D=4 (n=8): numerically, after removing the listed eigenvalues, max |rest| = 0.238095 < 0.245111
+PASS k=4 d=4 D=2 (n=8): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=4 d=4 D=2 (n=8): eigenvalue mu = 4/21 semisimple, multiplicity 6; got (6, 6)
+PASS k=4 d=4 D=2 (n=8): beta = 25/462 semisimple, multiplicity 1; got (1, 1)
+PASS k=4 d=4 D=2 (n=8): numerically, after removing the listed eigenvalues, max |rest| = 0.047619 < 0.0541126
+PASS k=5 d=2 D=2 (n=4, singular Gram): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=5 d=2 D=2 (n=4, singular Gram): eigenvalue mu = 2/5 semisimple, multiplicity 10; got (10, 10)
+PASS k=5 d=2 D=2 (n=4, singular Gram): beta = 3/14 semisimple, multiplicity 5; got (5, 5)
+PASS k=5 d=2 D=2 (n=4, singular Gram): numerically, after removing the listed eigenvalues, max |rest| = 0.2 < 0.214286
+PASS k=5 d=2 D=3 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=5 d=2 D=3 (n=6): eigenvalue mu = 16/35 semisimple, multiplicity 10; got (10, 10)
+PASS k=5 d=2 D=3 (n=6): beta = 5/21 semisimple, multiplicity 5; got (5, 5)
+PASS k=5 d=2 D=3 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0.228571 < 0.238095
+PASS k=5 d=3 D=2 (n=6): eigenvalue 1 semisimple, multiplicity 1 (geom, alg-bound) = (1, 1)
+PASS k=5 d=3 D=2 (n=6): eigenvalue mu = 9/35 semisimple, multiplicity 10; got (10, 10)
+PASS k=5 d=3 D=2 (n=6): beta = 2/21 semisimple, multiplicity 5; got (5, 5)
+PASS k=5 d=3 D=2 (n=6): numerically, after removing the listed eigenvalues, max |rest| = 0.0857143 < 0.0952381
+PASS k=5 d=D=2: C e_id = e_id - sgn/120 (so C_{id,id} = 119/120, C_{(04),id} = 1/120)
+
+18 fixtures; failures = 0

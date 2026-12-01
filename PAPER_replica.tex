@@ -1,0 +1,508 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cyc}{c}
+\newcommand{\HS}{\mathrm{HS}}
+
+\title[The replica transfer spectrum]{The subleading and third eigenvalues of the replica transfer matrix of sequentially generated random tensor networks, with consequences for correlation lengths}
+\author{Yi Yu}
+\address{New York University, New York, NY, USA}
+\date{30 November 2026}
+\subjclass[2020]{Primary 81P45, 15B52; Secondary 60B20, 60F10, 05E10}
+\keywords{random matrix product states, Haar random isometries, Weingarten calculus, replica transfer matrix, Lyapunov exponents, correlation length}
+
+\begin{document}
+
+\begin{abstract}
+For independent Haar random isometries $V:\C^D\to\C^d\otimes\C^D$, Haag, Baccari and Styliaris [PRX Quantum 4, 030330 (2023)] introduced a $k!\times k!$ replica transfer matrix $C_k$ indexed by permutations and conjectured that its second largest distinct eigenvalue equals $\mu=d(D^2-1)/(d^2D^2-1)$ with multiplicity $\binom k2$ for every $k\ge2$. We prove this for all integers $d,D\ge2$ and all $k\ge2$; the eigenvalue is semisimple, and the statement holds for the Moore--Penrose (or any generalized-inverse) Weingarten convention at the singular orders $k>dD$. We also identify the next eigenvalue: for every $k\ge4$ it is an explicit algebraic number $\beta(d,D)$ of degree at most two, semisimple with multiplicity $\binom k4$, and every other eigenvalue has modulus strictly below $\beta$. The proof compares each block of the transfer operator, graded by the number of traceless tensor legs, with the moment rates $\eta(s)=\lim_r(\E\|M_r\cdots M_1\|^s)^{1/r}$ of products of the traceless restrictions $M_j$ of the induced channels, and shows that $\log\eta$ is convex and strictly decreasing. The same rates control the mutual information $I_r$ across a gap of $r$ random sites: for a correlated entrance and an informative readout, $\E I_r^q\asymp\eta(2q)^r$ for every real $q>0$, so that $\E I_r\asymp\mu^r$ and $\Var I_r\asymp\beta^r$, and almost surely $\limsup_r r^{-1}\log I_r<\log\mu$. At bond dimension $D=2$ we compute $\eta(s)=\prod_{k\in\mathcal K_d}k/(k+s)$ exactly, which gives the power law $\rho(L_{2q})\sim c_d\,q^{-2(d-1)}$ for the traceless replica blocks, the typical decay rate $\frac1r\log I_r\to-2\sum_{k\in\mathcal K_d}k^{-1}$ (equal to $-7/6$ at $d=D=2$, against $\log(2/5)$ for the mean), a central limit theorem and the exact slow-decay large-deviation rate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Sequentially generated tensor network states, in particular matrix product states (MPS) obtained by applying a sequence of isometries $V_j:\C^D\to\C^d\otimes\C^D$ to a bond register, are a basic model of one-dimensional many-body states and of states prepared by sequential quantum circuits. When the $V_j$ are independent and Haar distributed, averages of $k$ copies of the state are governed by the \emph{replica transfer matrix}. Haag, Baccari and Styliaris~\cite{HBS} computed this matrix in a permutation basis by Weingarten calculus: with $\cyc(\pi)$ the number of cycles of $\pi\in S_k$ (fixed points included),
+\begin{equation}\label{eq:Ck}
+(C_k)_{\tau\theta}=\sum_{\sigma\in S_k}\mathrm{Wg}(\sigma\tau^{-1},dD)\,d^{\cyc(\sigma)}\,D^{\cyc(\sigma\theta^{-1})},\qquad \tau,\theta\in S_k,
+\end{equation}
+where $\mathrm{Wg}(\cdot,n)$ is the unitary Weingarten function~\cite{Wei,Col03,CS06}. They related the spectrum of $C_k$ to the typical correlation length of the random MPS and stated the following conjecture~\cite[Sec.~IV.E and App.~D, Conjecture~1]{HBS}.
+
+\medskip\noindent\textbf{Conjecture (Haag--Baccari--Styliaris).} For all $d,D\ge2$ and $k\ge2$, the second largest distinct eigenvalue of $C_k$ is $\mu=\dfrac{d(D^2-1)}{d^2D^2-1}$, with multiplicity $\binom k2$.
+
+\medskip
+In~\cite{HBS} the conjecture is verified analytically for $k=2,3,4$ and numerically for $k=5,6,7$ (see also the companion repository~\cite{HBScode}). Their Result~3 and Corollary~3, which give the decay of the average mutual information and a one-sided concentration bound, are stated conditionally on the conjecture and pass to the von Neumann entropy by analytic continuation in a R\'enyi index~\cite[App.~I]{HBS}; Theorem~\ref{thm:D} below works with the von Neumann mutual information directly.
+
+\subsection{Results}
+Throughout, $d,D\ge2$ are integers, $n=dD$, and
+\[
+\mu=\frac{d(D^2-1)}{n^2-1},\qquad a=\frac{D^2-1}{n^2-1}=\frac{\mu}{d}.
+\]
+At orders $k>n$ the Gram matrix $G_n=(n^{\cyc(\sigma^{-1}\tau)})_{\sigma,\tau}$ is singular and the Weingarten function in~\eqref{eq:Ck} has to be interpreted. We use any matrix $W$ with $G_nWG_n=G_n$ (a generalized inverse); the Moore--Penrose inverse $G_n^+$ is the canonical choice, and for $k\le n$ the only choice is $W=G_n^{-1}$, which reproduces~\eqref{eq:Ck}. We write $C_k^W=W\,\mathrm{diag}(d^{\cyc(\sigma)})\,G_D$ (Section~\ref{sec:setup}).
+
+\begin{theorem}[the conjecture]\label{thm:A}
+Let $k\ge2$ and let $W$ be any generalized inverse of $G_n$. The eigenvalue $1$ of $C_k^W$ is simple. The number $\mu$ is a semisimple eigenvalue of $C_k^W$ of algebraic and geometric multiplicity $\binom k2$. Every other eigenvalue $\lambda$ of $C_k^W$ satisfies $|\lambda|\le\eta(3)<\mu$, where $\eta$ is the moment-rate function of Theorem~\ref{thm:C}, which does not depend on $k$.
+\end{theorem}
+
+Define
+\[
+b=\frac{d^3(D^2-4)(D^2-9)}{(n^2-4)(n^2-9)},\quad
+e=\frac{(d-1)^2(d+1)(dD^2-6)}{(n^2-4)(n^2-9)},
+\]
+\[
+\beta=\frac a2\Big[1+b+e+\sqrt{(1+b+e)^2-4b}\Big].
+\]
+\begin{theorem}[the third eigenvalue]\label{thm:B}
+Let $W$ be any generalized inverse of $G_n$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $k\ge4$, the eigenvalues of $C_k^W$ of largest modulus after $1$ and $\mu$ equal $\beta$; $\beta$ is semisimple of multiplicity $\binom k4$, and all remaining eigenvalues have modulus strictly less than $\beta$. Moreover $a<\beta<\mu$.
+\item For $k=3$, the third distinct eigenvalue is $a$, simple; the only other nonzero eigenvalue is $a\,d^2(D^2-4)/(n^2-4)<a$, present exactly when $D\ge3$ (the symmetric cubic invariant $\Tr x^3$ vanishes identically on $H$ only for $D=2$).
+\item For $k=2$ the nonzero eigenvalues are $1$ and $\mu$.
+\end{enumerate}
+\end{theorem}
+For example $(\mu,\beta)=(2/5,3/14)$ at $(d,D)=(2,2)$, $(16/35,5/21)$ at $(2,3)$, $(3/10,7/66)$ at $(3,3)$, and $\beta=(135+\sqrt{8369})/924$ at $(2,4)$. In particular, $\beta/\mu<1$ is the optimal factor, uniform in $k$, separating the remaining spectrum from $\mu$. For every fixed integer replica order $k\ge4$, this identifies $\lambda_3=\beta$ in the spectral expansion of $C_k^W$. Passing this spectral term to an asymptotic expansion of $\mathbb E I_r$ requires additional control of boundary coefficients and replica limits.
+
+Both theorems rest on a family of moment rates. Let $H$ be the real Hilbert space of traceless Hermitian $D\times D$ matrices with the Hilbert--Schmidt inner product, $N=\dim H=D^2-1$, let $\Phi_j(x)=\Tr_{\C^d}(V_jxV_j^*)$ be the channel induced by $V_j$, $M_j=\Phi_j|_H:H\to H$ its traceless restriction, $P_r=M_r\cdots M_1$, and $L_m=\E[M^{\otimes m}]$ acting on $H^{\otimes m}$.
+
+\begin{theorem}[moment rates]\label{thm:C}
+For every real $s>0$ the limit $\eta(s)=\lim_{r\to\infty}(\E\|P_r\|^s)^{1/r}$ exists, does not depend on the norm used on operators on $H$, and $0<\eta(s)<1$. The function $\log\eta$ is convex and strictly decreasing on $(0,\infty)$. For every integer $m\ge1$, $\rho(L_m)\le\eta(m)$, with equality when $m$ is even. Finally $\eta(2)=\mu$ and $\eta(4)=\beta$.
+\end{theorem}
+
+The physical meaning of $\eta$ is the decay of correlations across a random gap. Let $A$ be a finite-dimensional register and $\tau_{AC}$ a state of $A$ and the bond $C=\C^D$ that is \emph{correlated}, $\tau\ne\tau_A\otimes\tau_C$. Apply $r$ independent Haar sites to the bond, then a fixed channel $\mathcal R$ from the bond to a finite system $B$ that is \emph{informative}, i.e.\ not a replacement channel ($\mathcal R^*(G)\notin\C I$ for some $G$). Let $I_r=I(A:B)$, in nats, be the mutual information of the resulting state, a random variable.
+For almost-sure statements, the gap channels for different $r$ are induced by the first $r$ isometries of one i.i.d.\ sequence $(V_j)_{j\ge1}$.
+
+\begin{theorem}[mutual information across a random gap]\label{thm:D}
+\begin{enumerate}[label=(\roman*)]
+\item For every real $q>0$ there are constants $0<c\le C<\infty$, depending on $d,D,q,\tau,\mathcal R$, such that $c\,\eta(2q)^r\le\E I_r^q\le C\,\eta(2q)^r$ for all $r\ge1$; $C$ can be taken independent of $(\tau,\mathcal R)$. In particular $\E I_r\asymp\mu^r$, $\E I_r^2\asymp\beta^r$ and $\Var I_r\asymp\beta^r$.
+\item Let $\delta=\log\mu-\sup_{x\in H,\,|x|=1}\E\log|Mx|^2$. Then $\delta\in(0,\infty]$, and almost surely
+\[
+\limsup_{r\to\infty}\frac1r\log I_r\le\log\mu-\delta<\log\mu=\lim_{r\to\infty}\frac1r\log\E I_r .
+\]
+\end{enumerate}
+\end{theorem}
+Thus, for every fixed correlated entrance and informative readout, the almost-sure upper exponential decay rate is strictly smaller than the mean decay rate $\log\mu$. At general $D$, this is a limsup statement. If $\ell_{\rm typ}=\lim_{r\to\infty}r^{-1}\log I_r$ exists, then the correlation lengths defined from exponential rates satisfy
+\[
+\xi_{\rm typ}=-1/\ell_{\rm typ}<-1/\log\mu=\xi_{\rm av},
+\]
+with $\xi_{\rm typ}=0$ when $\ell_{\rm typ}=-\infty$. Theorem~\ref{thm:E} establishes this limit at $D=2$. At bond dimension two everything is explicit. Let
+\[
+\mathcal K_d=\{3,5,\dots,2d-1\}\cup\{2d,2d+2,\dots,4d-4\},\qquad \phi_d(s)=\prod_{k\in\mathcal K_d}\frac{k}{k+s},
+\]
+\[
+a_d=2\sum_{k\in\mathcal K_d}\frac1k,\qquad v_d=4\sum_{k\in\mathcal K_d}\frac1{k^2}.
+\]
+\begin{theorem}[bond dimension two]\label{thm:E}
+Let $D=2$ and $d\ge2$.
+\begin{enumerate}[label=(\roman*)]
+\item $\eta(s)=\phi_d(s)$ for all $s>0$. Hence $\rho(L_{2q})=\phi_d(2q)$ for every integer $q\ge1$, and $s^{2(d-1)}\eta(s)\to\prod_{k\in\mathcal K_d}k$ as $s\to\infty$; in particular $\phi_d(2)=\mu$ and $\phi_d(4)=\beta$.
+\item In the setting of Theorem~\ref{thm:D}, almost surely $\frac1r\log I_r\to-a_d$, and $(\log I_r+a_dr)/\sqrt r$ converges in law to $\mathcal N(0,v_d)$. Moreover $-a_d<\log\mu$; at $d=2$, $a_2=7/6$ and $v_2=25/36$, while $\log\mu=\log(2/5)\approx-0.916$.
+\item For every $x\in(-a_d,0)$,
+$\displaystyle\lim_{r\to\infty}\frac1r\log\Pr\{\log I_r\ge rx\}=-\sup_{q\ge0}\{qx-\log\phi_d(2q)\}.$
+\end{enumerate}
+\end{theorem}
+
+\subsection{Method and relation to earlier work}
+The permutation coordinates of~\eqref{eq:Ck} are redundant, and we pass to the transfer operator $T_k=\E[(\Phi^*)^{\otimes k}]$ on operators on $(\C^D)^{\otimes k}$, whose nonzero spectrum with Jordan structure coincides with that of $C_k^W$ (Lemma~\ref{lem:reduction}). Grading each tensor leg into identity and traceless parts makes $T_k$ block triangular, with $\binom km$ diagonal copies of $L_m^{\mathsf T}$ in grade $m$ (Lemma~\ref{lem:grading}). Haag, Baccari and Styliaris use a filtration by fixed points in the permutation basis~\cite[App.~D]{HBS}, and Duschenes, Garc\'ia-Mart\'in, Holmes and Cerezo give a support-nondecreasing block decomposition for the same Haar channel ensemble~\cite[Thm.~8]{DGHC}. The ingredient added here is an order-uniform comparison of the blocks: $\rho(L_m)\le\eta(m)$, and $\eta$ is strictly decreasing because a fixed number of random sites contracts the trace norm strictly with probability one. The comparison of even tensor-power radii with moments of matrix norms is classical in the theory of the $p$-radius of matrix families~\cite[Proposition~3.3]{OM}, and $\log\eta(s)$ is the generalized Lyapunov exponent of the random product~\cite{CPV}; the strict contraction of products of random channels is closely related to~\cite{MS21,MS22,GQ}. Exponential decay of correlations in ergodic and random MPS is established in~\cite{MS21,MS22}; related averages for random MPS appear in~\cite{GOZ,HBRE}. In the block geometry of~\cite{HBS} this gives the order of magnitude $\Theta(\mu^r)$ of the mean mutual information unconditionally, with an unidentified prefactor (Remark~\ref{rem:random}); the conditional status of~\cite[Result~3]{HBS} is thereby removed only up to constants.
+
+\subsection{Provenance and what is not claimed}
+This paper consolidates a sequence of AI-assisted working notes (see the statement at the end). The proof of Theorem~\ref{thm:A} given here follows the moment-rate route of the later notes rather than the weighted-covariance route of the initial notes; Theorems~\ref{thm:D}(ii) and~\ref{thm:E} are re-derived in a form that avoids small-ball estimates at general $D$. Section~\ref{sec:numerics} lists the numerical evidence separately from the proofs, and Section~\ref{sec:open} lists further statements from the notes that are \emph{not} proved here. To the best of our knowledge, a proof of the conjecture or of Theorems~\ref{thm:B}--\ref{thm:E} has not appeared; this rests on a bounded literature search (27--28 November 2026).
+
+\section{The transfer operator and its grading}\label{sec:setup}
+
+\subsection{Haar channels}
+Let $J:\C^D\to\C^d\otimes\C^D$, $Jx=|0\rangle\otimes x$. A Haar isometry is $V=UJ$ with $U$ Haar distributed on $U(n)$. The induced channel is $\Phi(x)=\Tr_{\C^d}(VxV^*)$, with Hilbert--Schmidt adjoint $\Phi^*(y)=V^*(I_d\otimes y)V$, which is unital. For a fixed $U'\in U(D)$ the isometries $VU'$ and $(I_d\otimes U')V$ are again Haar distributed (left and right invariance of Haar measure on $U(n)$, since $VU'=U(I_d\otimes U')J$); hence
+\begin{equation}\label{eq:biinv}
+\Phi\overset{d}{=}\mathrm{Ad}_{U_1}\circ\Phi\circ\mathrm{Ad}_{U_2}\qquad\text{for independent Haar }U_1,U_2\in U(D)\text{ independent of }\Phi,
+\end{equation}
+where $\mathrm{Ad}_U(x)=UxU^*$. Every channel on $M_D$ with at most $d$ Kraus operators is of the form $\Phi_V$ for some isometry $V$, and every isometry is $UJ$ for some unitary $U$.
+
+\subsection{Permutation coordinates}
+For $s\ge1$ let $P^{(s)}_\sigma$ be the operator permuting the tensor factors of $(\C^s)^{\otimes k}$ according to $\sigma\in S_k$. Then $\Tr(P^{(s)*}_\sigma P^{(s)}_\theta)=s^{\cyc(\sigma^{-1}\theta)}=:G_s(\sigma,\theta)$ and $P^{(n)}_\sigma=P^{(d)}_\sigma\otimes P^{(D)}_\sigma$. Let $Q:\C^{S_k}\to B((\C^D)^{\otimes k})$, $Qe_\sigma=P^{(D)}_\sigma$, so $Q^*Q=G_D$, and similarly $Q_n$ in dimension $n$. Let $F=\mathrm{diag}(d^{\cyc(\sigma)})$ and, for $W$ with $G_nWG_n=G_n$, put $C_k^W=WFG_D$. For $W=G_n^{-1}$ ($k\le n$) one has $W(\tau,\sigma)=\mathrm{Wg}(\tau^{-1}\sigma,n)$, and since $\tau^{-1}\sigma$ is conjugate to $\sigma\tau^{-1}$ and $\sigma^{-1}\theta$ has the cycle type of $\sigma\theta^{-1}$, $C_k^W$ is the matrix~\eqref{eq:Ck}.
+
+\begin{lemma}\label{lem:reduction}
+Let $T_k=\E[(\Phi^*)^{\otimes k}]$ on $B((\C^D)^{\otimes k})$. For every generalized inverse $W$ of $G_n$, $T_k=QWFQ^*$ and $C_k^W=(WFQ^*)Q$. Consequently $C_k^W$ and $T_k$ have the same nonzero eigenvalues with the same Jordan structure. Moreover $T_k$ vanishes on the orthogonal complement of $\mathcal C_k=\mathrm{span}\{P^{(D)}_\sigma\}$ and maps into $\mathcal C_k$.
+\end{lemma}
+\begin{proof}
+By Schur--Weyl duality the average $Z\mapsto\E_U[U^{*\otimes k}ZU^{\otimes k}]$ over Haar $U\in U(n)$ is the Hilbert--Schmidt orthogonal projection onto $\mathrm{range}(Q_n)$, i.e.\ $Q_nG_n^+Q_n^*$~\cite{CS06,Col03}. For any $W$ with $G_nWG_n=G_n$ also $Q_nWQ_n^*$ is this projection: on $(\mathrm{range}\,Q_n)^\perp=\ker Q_n^*$ it vanishes, and for $Z=Q_ny$ one has $Q_nWQ_n^*Q_ny=Q_nWG_ny=Q_ny$ because $G_n(I-WG_n)=0$ gives $\mathrm{range}(I-WG_n)\subset\ker G_n=\ker Q_n$. Now $(\Phi^*)^{\otimes k}(y)=J^{*\otimes k}U^{*\otimes k}(I_d^{\otimes k}\otimes y)U^{\otimes k}J^{\otimes k}$, and
+\[
+Q_n^*(I_d^{\otimes k}\otimes y)_\sigma=\Tr\big((P^{(d)*}_\sigma\otimes P^{(D)*}_\sigma)(I\otimes y)\big)=d^{\cyc(\sigma)}(Q^*y)_\sigma,\qquad J^{*\otimes k}P^{(n)}_\tau J^{\otimes k}=P^{(D)}_\tau .
+\]
+Hence $T_k=QWFQ^*$, and $C_k^W=WFG_D=(WFQ^*)Q$. For linear maps $X:\mathcal V\to\mathcal W$ and $Y:\mathcal W\to\mathcal V$, $XY$ and $YX$ have the same nonzero eigenvalues with the same Jordan structure~\cite{Fla51}. The last assertions follow from $T_k=QWFQ^*$ and $\ker Q^*=\mathcal C_k^\perp$.
+\end{proof}
+
+\begin{remark}[singular orders]\label{rem:singular}
+Lemma~\ref{lem:reduction} shows that the nonzero spectrum of $C_k^W$ is independent of the choice of generalized inverse; in particular the conjecture has the same answer for every such convention. The coordinates themselves do depend on the choice. For the Moore--Penrose choice the source's coordinate identity at the Weingarten step (a Kronecker delta from $G_n^{-1}G_n$, see \cite[Eq.~(58), Proposition~5 and Appendix~F]{HBS}) must be read as the range projector $G_n^+G_n$. At $(k,d,D)=(5,2,2)$ the kernel of $G_4$ is the sign line ($(1^5)$ is the only partition of $5$ with more than four rows), and the identity column is $C_5e_{\mathrm{id}}=G_4^+G_4e_{\mathrm{id}}=e_{\mathrm{id}}-\mathrm{sgn}/120$: its diagonal entry is $119/120$ and the entry at a transposition is $1/120$ (checked exactly in \texttt{anc/check\_spectrum\_exact.py}). Hence, at singular orders, coordinate identities that rely on the cancellation $G_n^{-1}G_n=I$ must use $WG_n$ in place of $I$. The coordinates of $C_k^W$ depend on the choice of generalized inverse, so entrywise formulas in permutation coordinates can depend on that choice. The nonzero spectrum is common to all conventions by Lemma~\ref{lem:reduction}. The physical operator $T_k$ is unaffected.
+\end{remark}
+
+\subsection{Grading by traceless legs}
+Write $M_D=\C I\oplus H_\C$ and, for $0\le m\le k$, let $\mathcal F_m\subset B((\C^D)^{\otimes k})$ be spanned by product tensors $y_1\otimes\dots\otimes y_k$ with $y_i\in\{I\}\cup H_\C$ and at most $m$ factors in $H_\C$. Then $\mathcal F_m/\mathcal F_{m-1}\cong\bigoplus_{|S|=m}H_\C^{\otimes S}$, the sum running over subsets $S\subset\{1,\dots,k\}$. For $x,y\in H$, $\langle x,\Pi_H\Phi^*(y)\rangle=\langle\Phi(x),y\rangle=\langle Mx,y\rangle$, where $\Pi_H$ is the orthogonal projection onto traceless matrices and we used that $\Phi$ is trace preserving; thus $\Pi_H\Phi^*|_H=M^{\mathsf T}$.
+
+\begin{lemma}\label{lem:grading}
+$T_k\mathcal F_m\subset\mathcal F_m$ for every $m$, and the induced map on $\mathcal F_m/\mathcal F_{m-1}$ is $\bigoplus_{|S|=m}L_m^{\mathsf T}$, acting on each summand $H_\C^{\otimes S}$ separately. Moreover $L_m=\Pi_mL_m\Pi_m$, where $\Pi_m$ is the orthogonal projection of $H^{\otimes m}$ onto the subspace $\Inv_m$ of vectors invariant under the simultaneous adjoint action $x_1\otimes\cdots\otimes x_m\mapsto Ux_1U^*\otimes\cdots\otimes Ux_mU^*$. Hence the nonzero spectrum of $L_m$ is that of $L_m|_{\Inv_m}$, and $L_m^{\mathsf T}$ has the same spectrum as $L_m$.
+\end{lemma}
+\begin{proof}
+$\Phi^*(I)=I$ and $\Phi^*(h)=\Pi_H\Phi^*(h)+\frac{\Tr\Phi^*(h)}D I$. Expanding $\bigotimes_i\Phi^*(y_i)$ for a product tensor with traceless legs exactly on $S$, the only term with $|S|$ traceless legs is $\bigotimes_{i\in S}\Pi_H\Phi^*(y_i)$ on the same positions, and all other terms lie in $\mathcal F_{|S|-1}$. Averaging gives the block-triangular form. By~\eqref{eq:biinv}, $M\overset d=\mathrm{Ad}_{U_1}M\mathrm{Ad}_{U_2}$ (restricted to $H$), so $L_m=(\E\mathrm{Ad}_{U}^{\otimes m})L_m(\E\mathrm{Ad}_{U}^{\otimes m})=\Pi_mL_m\Pi_m$.
+\end{proof}
+
+\begin{lemma}[low grades]\label{lem:low}
+$L_1=0$. $\Inv_2=\R\,\Omega$ with $\Omega=\sum_{i=1}^NE_i\otimes E_i$ for any orthonormal basis $(E_i)$ of $H$, and $L_2\Omega=\mu\Omega$; equivalently $\E|Mx|^2=\mu|x|^2$ for every $x\in H$. Thus the nonzero spectrum of $L_2$ is $\{\mu\}$, simple.
+\end{lemma}
+\begin{proof}
+The complexification $H_\C$ is the adjoint representation of $SU(D)$ on $\mathfrak{sl}(D,\C)$. A complex subspace invariant under $\mathrm{Ad}_{SU(D)}$ is invariant under $\mathrm{ad}_{\mathfrak{su}(D)}$, hence, by complex linearity, under $\mathrm{ad}_{\mathfrak{sl}(D,\C)}$, so it is an ideal of the simple Lie algebra $\mathfrak{sl}(D,\C)$. Thus $H_\C$ is irreducible, $H$ is irreducible over $\R$, and by Schur's lemma the invariant endomorphisms of $H$ are the real scalars (an invariant real endomorphism complexifies to a scalar). Hence $\Inv_1=0$ and $L_1=0$; and since $\Inv_2\cong\{\text{invariant endomorphisms of }H\}$ via the Hilbert--Schmidt identification $H\otimes H\cong\mathrm{End}(H)$, $\Inv_2=\R\Omega$. By~\eqref{eq:biinv}, $x\mapsto\E|Mx|^2$ is an invariant quadratic form, hence $\E|Mx|^2=c|x|^2$. To compute $c$, take $k=2$ in the proof of Lemma~\ref{lem:reduction} (here $G_n$ is invertible): for $x\in H$,
+\[
+\E\,\Phi^{\otimes2}(x\otimes x)=\Tr(x^2)\sum_{\sigma\in S_2}d^{\cyc(\sigma)}\mathrm{Wg}(\sigma^{-1}(12),n)P^{(D)}_\sigma,
+\]
+because $\Tr(x)=0$ kills the pairing with $P^{(D)}_{\mathrm{id}}$. With $\mathrm{Wg}(\mathrm{id},n)=1/(n^2-1)$, $\mathrm{Wg}((12),n)=-1/(n(n^2-1))$, pairing with the swap gives
+$c=\big[dD^2-d^2D/n\big]/(n^2-1)=d(D^2-1)/(n^2-1)=\mu$. Finally $\langle\Omega,L_2\Omega\rangle=\sum_i\E|ME_i|^2=N\mu$ and $L_2\Omega\in\Inv_2$, so $L_2\Omega=\mu\Omega$.
+\end{proof}
+
+\begin{lemma}[single-grade eigenvalues]\label{lem:singlegrade}
+Let $A$ be a linear operator on a finite-dimensional space with an invariant filtration $0=\mathcal F_{-1}\subset\mathcal F_0\subset\dots\subset\mathcal F_k$, and let $A_g$ be the induced maps on $\mathcal F_g/\mathcal F_{g-1}$. If $\lambda$ is an eigenvalue of $A_{g_0}$ only, and is a semisimple eigenvalue of $A_{g_0}$ of multiplicity $m$, then $\lambda$ is a semisimple eigenvalue of $A$ of multiplicity $m$.
+\end{lemma}
+\begin{proof}
+The characteristic polynomial of $A$ is the product of those of the $A_g$, so the algebraic multiplicity is $m$. Since $\lambda$ is not an eigenvalue of $A_g$ for $g<g_0$, $A-\lambda$ is invertible on $\mathcal F_{g_0-1}$. If $\bar v\in\mathcal F_{g_0}/\mathcal F_{g_0-1}$ satisfies $(A_{g_0}-\lambda)\bar v=0$, pick a representative $v_0$; then $(A-\lambda)v_0\in\mathcal F_{g_0-1}$ and there is a unique $w\in\mathcal F_{g_0-1}$ with $(A-\lambda)w=-(A-\lambda)v_0$, so $v=v_0+w$ is an eigenvector of $A$ lifting $\bar v$. Lifts of independent classes are independent, so the geometric multiplicity is at least $m$, hence equal to $m$.
+\end{proof}
+
+\section{Moment rates}\label{sec:rates}
+
+For an operator $P$ on $H$ let $\|P\|$ be the operator norm induced by the Hilbert--Schmidt norm on $H$, and $\kappa(P)=\sup_{0\ne x\in H}\|Px\|_1/\|x\|_1$ the operator norm induced by the trace norm. Positive trace-preserving maps contract the trace norm of Hermitian matrices, so $\kappa(M_j)\le1$ and $\kappa(P_r)\le1$. For $s>0$ put $t_s(r)=\E\|P_r\|^s$.
+
+\begin{lemma}[rotation averages]\label{lem:rot}
+For unit $u,v\in H$ and $U$ Haar on $U(D)$, $\E|\langle u,\mathrm{Ad}_Uv\rangle|^s\ge c_s:=\min(N^{-1},N^{-s/2})$.
+\end{lemma}
+\begin{proof}
+$\E[(\mathrm{Ad}_Uv)(\mathrm{Ad}_Uv)^{\mathsf T}]$ is an invariant symmetric operator of trace one, hence $I/N$ by irreducibility (Lemma~\ref{lem:low}). So $\E\langle u,\mathrm{Ad}_Uv\rangle^2=1/N$. For $s\le2$ use $|z|^s\ge z^2$ on $[-1,1]$; for $s\ge2$ use Jensen.
+\end{proof}
+
+\begin{proposition}\label{prop:eta}
+For every $s>0$:
+\begin{enumerate}[label=(\alph*)]
+\item $t_s(r+r')\le t_s(r)t_s(r')$ and $c_s\,t_s(r)t_s(r')\le t_s(r+r')$; hence $\eta(s)=\lim_rt_s(r)^{1/r}$ exists and $\eta(s)^r\le t_s(r)\le c_s^{-1}\eta(s)^r$ for all $r\ge1$. The same limit is obtained with any norm on $\mathrm{End}(H)$ in place of $\|\cdot\|$, in particular with $\kappa$.
+\item $0<\eta(s)<1$, and $s\mapsto\log\eta(s)$ is convex and nonincreasing.
+\item $\rho(L_m)\le\eta(m)$ for every integer $m\ge1$, with equality if $m$ is even.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Write $P_{r+r'}=P''P'$ with $P'=P_r$ and $P''=M_{r+r'}\cdots M_{r+1}$, independent, and $P''\overset d=P_{r'}$. Submultiplicativity of the norm gives the upper bound. For the second, by~\eqref{eq:biinv} we may replace $P''$ by $P''R$ with $R=\mathrm{Ad}_U$, $U$ Haar and independent. Choose (measurably) a unit $x'$ with $|P'x'|=\|P'\|$, put $u'=P'x'/\|P'\|$ (any unit vector if $P'=0$), and a unit $v''$ with $|P''v''|=\|P''\|$, $y''=P''v''/\|P''\|$. Then $P''^{\mathsf T}y''=\|P''\|v''$ and
+\[
+\|P''RP'\|\ge|\langle y'',P''RP'x'\rangle|=\|P''\|\,\|P'\|\,|\langle v'',Ru'\rangle|.
+\]
+Averaging over $R$ with Lemma~\ref{lem:rot} gives $t_s(r+r')\ge c_st_s(r')t_s(r)$. By Fekete's lemma applied to $\log t_s$ and to $\log(c_st_s)$, $\eta(s)=\inf_rt_s(r)^{1/r}=\sup_r(c_st_s(r))^{1/r}$, which gives the two-sided bound. Any two norms on $\mathrm{End}(H)$ satisfy $\|\cdot\|'\le K\|\cdot\|$ with $K$ independent of $r$, and $K^{s/r}\to1$.
+
+(b) $t_s(1)>0$, so $\eta(s)\ge c_st_s(1)>0$. Convexity of $\log\eta$ follows from H\"older's inequality applied to $\E\kappa(P_r)^s$ and passage to the limit; monotonicity from $\kappa(P_r)\le1$. For $\eta(s)<1$ we use Lemma~\ref{lem:block} below: with $h=2(D-1)$, $\kappa(P_h)<1$ almost surely, so $\E\kappa(P_h)^s<1$ and $\eta(s)\le(\E\kappa(P_h)^s)^{1/h}<1$ by submultiplicativity of $\kappa$ and independence.
+
+(c) By independence $L_m^r=\E[P_r^{\otimes m}]$, and $\|P^{\otimes m}\|=\|P\|^m$ for the Hilbert--Schmidt norm on $H^{\otimes m}$. Thus $\|L_m^r\|\le t_m(r)$ and Gelfand's formula gives $\rho(L_m)\le\eta(m)$. For $m=2q$, with $\Omega$ as in Lemma~\ref{lem:low} and $\|P\|_F$ the Frobenius norm,
+\[
+\|P\|_F^{2}=\sum_{i,j}\langle E_j,PE_i\rangle^2=\langle\Omega,P^{\otimes2}\Omega\rangle,\qquad
+t_{2q}(r)\le\E\|P_r\|_F^{2q}=\langle\Omega^{\otimes q},L_{2q}^r\Omega^{\otimes q}\rangle\le N^q\|L_{2q}^r\|,
+\]
+after reordering tensor factors, so $\eta(2q)\le\rho(L_{2q})$.
+\end{proof}
+
+\begin{lemma}[strict contraction of a block]\label{lem:block}
+Let $h=2(D-1)$ and $B=\Phi_h\circ\cdots\circ\Phi_1$. Almost surely the Choi matrix of $B$ is positive definite. Consequently, for every $\varepsilon\in(0,1)$ there is $p_\varepsilon\in[0,1]$ with $p_\varepsilon\to0$ as $\varepsilon\downarrow0$, such that with probability at least $1-p_\varepsilon$ the map $B-\varepsilon\mathcal D$ is completely positive, where $\mathcal D(x)=\Tr(x)I/D$; on that event $\kappa(B|_H)\le1-\varepsilon$ and $B(\rho)\ge\varepsilon I/D$ for every state $\rho$. In particular $\kappa(P_h)<1$ almost surely.
+\end{lemma}
+\begin{proof}
+Writing $V_j=U_jJ$, the determinant of the Choi matrix of $B$ is a real-analytic function of $(U_1,\dots,U_h)$ on the connected real-analytic manifold $U(n)^h$. If it is not identically zero, its zero set has Haar measure zero~\cite{Mit}. Let $S$ and $Z$ be the cyclic shift and the clock matrix on $\C^D$. Since $d\ge2$, the channels $x\mapsto\frac12(x+SxS^*)$ and $x\mapsto\frac12(x+ZxZ^*)$, with Kraus operators $\{I/\sqrt2,S/\sqrt2\}$ and $\{I/\sqrt2,Z/\sqrt2\}$, are induced by isometries. Composing $D-1$ shift channels and then $D-1$ clock channels gives
+\[
+x\mapsto\sum_{j,l=0}^{D-1}\frac{\binom{D-1}j\binom{D-1}l}{4^{D-1}}\,(Z^lS^j)\,x\,(Z^lS^j)^*,
+\]
+whose Choi matrix is a positive combination of the projections onto the vectorizations of all $D^2$ Weyl operators $Z^lS^j$. These are orthogonal, so the Choi matrix is positive definite and the determinant is not identically zero. Hence the Choi matrix $J_B$ is almost surely positive definite, and $p_\varepsilon=\Pr\{\lambda_{\min}(J_B)<\varepsilon/D\}\to\Pr\{\lambda_{\min}(J_B)=0\}=0$. If $\lambda_{\min}(J_B)\ge\varepsilon/D$ then $J_B\ge\varepsilon J_{\mathcal D}$ ($J_{\mathcal D}=I/D$), so $B=\varepsilon\mathcal D+(1-\varepsilon)\Psi$ with $\Psi$ a channel (comparing traces shows $\varepsilon\le1$, and $\varepsilon=1$ forces $B=\mathcal D$). For $x\in H$, $\mathcal D(x)=0$, so $\|Bx\|_1\le(1-\varepsilon)\|x\|_1$; and $B(\rho)\ge\varepsilon\mathcal D(\rho)=\varepsilon I/D$.
+\end{proof}
+
+\begin{proposition}\label{prop:strict}
+$\log\eta$ is strictly decreasing on $(0,\infty)$, and $\eta(s)\to0$ as $s\to\infty$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:block} and dominated convergence, $\E\kappa(P_h)^s\to0$ as $s\to\infty$, and $\eta(s)\le(\E\kappa(P_h)^s)^{1/h}$, so $\log\eta(s)\to-\infty$. A finite, convex, nonincreasing function on $(0,\infty)$ that takes the same value at $s_1<s_2$ has slope $\ge0$ to the right of $s_2$ by convexity, hence is constant on $[s_2,\infty)$ by monotonicity, which contradicts $\log\eta\to-\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Combine Propositions~\ref{prop:eta} and~\ref{prop:strict}. By Lemma~\ref{lem:low} and Proposition~\ref{prop:eta}(c), $\eta(2)=\rho(L_2)=\mu$. By Lemma~\ref{lem:grade34} below, $\rho(L_4)=\beta$, so $\eta(4)=\beta$.
+\end{proof}
+
+\section{Proof of the conjecture}\label{sec:proofA}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Lemma~\ref{lem:reduction} it suffices to treat $T_k$, and by Lemma~\ref{lem:grading} its spectrum is the union of the spectra of the grade blocks: grade $0$ contributes the eigenvalue $1$ once, grade $1$ only $0$ (Lemma~\ref{lem:low}), grade $2$ consists of $\binom k2$ copies of $L_2^{\mathsf T}$, whose nonzero spectrum is $\{\mu\}$, simple and hence semisimple, and grade $m\ge3$ consists of copies of $L_m^{\mathsf T}$ with
+\[
+\rho(L_m)\le\eta(m)\le\eta(3)<\eta(2)=\mu
+\]
+by Theorem~\ref{thm:C} (Propositions~\ref{prop:eta}(c) and~\ref{prop:strict}, Lemma~\ref{lem:low}). Since $\mu<1$ (as $d(D^2-1)<d^2D^2-1$), the eigenvalues $1$ and $\mu$ each occur in exactly one grade; Lemma~\ref{lem:singlegrade} gives that $1$ is simple and $\mu$ is semisimple of multiplicity $\binom k2$, and every other eigenvalue has modulus at most $\eta(3)<\mu$. Lemma~\ref{lem:reduction} transfers these statements to $C_k^W$.
+\end{proof}
+
+\begin{remark}\label{rem:degenerate}
+The hypothesis $d,D\ge2$ is used in Lemma~\ref{lem:block} (two Kraus operators) and for $\mu<1$. At $D=1$, $C_k$ has rank one; at $d=1$, $C_k=WG_D$ is a projection and $\mu=1$ coincides with the leading eigenvalue. These degenerate cases are excluded.
+\end{remark}
+
+\section{Grades three and four, and the third eigenvalue}\label{sec:grade34}
+
+\subsection{The formal action on invariant forms}
+By Schur--Weyl duality the invariant multilinear forms on $M_D^{\otimes m}$ are spanned by $t_\pi(X)=\Tr(P^{(D)*}_\pi X)$, $\pi\in S_m$. Composing an invariant form on $H^{\otimes m}$ with the equivariant projection $\Pi_H^{\otimes m}$ extends it to $M_D^{\otimes m}$, so the restrictions $t_\pi|_{H^{\otimes m}}$ span the invariant forms on $H^{\otimes m}$; a fixed point of $\pi$ produces a factor $\Tr x_i=0$, so only derangements $\pi$ contribute. For $m\le n$ the computation in the proof of Lemma~\ref{lem:reduction}, applied to $\E\Phi^{\otimes m}$, gives
+\[
+\E\Phi^{\otimes m}(X)=\sum_{\sigma\in S_m}d^{\cyc(\sigma)}P^{(D)}_\sigma\sum_{\tau\in S_m}\mathrm{Wg}(\sigma^{-1}\tau,n)\,t_\tau(X),
+\]
+so that the transpose action $f\mapsto f\circ L_m$ on forms satisfies $t_\pi\circ L_m=\sum_\tau B_{\pi\tau}t_\tau$ on $H^{\otimes m}$ with
+\begin{equation}\label{eq:B}
+B_{\pi\tau}=\sum_{\sigma\in S_m}d^{\cyc(\sigma)}D^{\cyc(\pi^{-1}\sigma)}\,\mathrm{Wg}(\sigma^{-1}\tau,n),\qquad \pi,\tau\text{ derangements}.
+\end{equation}
+Let $\mathcal S_m c=\sum_\pi c_\pi t_\pi|_{H^{\otimes m}}$, with $c$ a column vector. Equation~\eqref{eq:B} gives
+\[
+(\mathcal S_m c)\circ L_m=\mathcal S_m(B^{\mathsf T}c).
+\]
+Thus $\ker\mathcal S_m$ is invariant under $B^{\mathsf T}$, and the induced quotient action is the action on invariant forms. Its spectrum, including algebraic multiplicities, is contained in that of $B^{\mathsf T}$, hence of $B$; we call the latter the \emph{formal spectrum}. If $B^{\mathsf T}c=\lambda c$ and $\mathcal S_m c\ne0$, then $\lambda$ \emph{survives}.
+
+\begin{lemma}\label{lem:grade34}
+Let $\delta=d(D^2-4)/(n^2-4)$ and $\tau_*=(d+1)(n^2-2d^2-2)/(d(n^2-4))$.
+\begin{enumerate}[label=(\roman*)]
+\item ($m=3$.) The formal spectrum is $\{a,\ a\,d^2(D^2-4)/(n^2-4)\}$; the eigenvalue $a$ survives for every $D\ge2$.
+\item ($m=4$.) The characteristic polynomial of the $9\times9$ formal matrix is
+\[
+\det(t-B)=a^9\,F(t/a)\,G(t/a)^2\,(t/a-\delta)^3,\quad F(z)=z^2-(1+b+e)z+b,\quad G(z)=z^2-\tau_*z+\delta .
+\]
+\item The larger root of $F$ exceeds $1$ and is simple, so $\beta=a\cdot(\text{larger root of }F)>a$; the smaller root of $F$ lies in $[0,1)$; both roots of $G$ lie in $[0,1)$; and $0\le\delta<1$. The eigenvalue $\beta$ survives, and $\rho(L_4)=\beta$, with $\beta$ a simple eigenvalue of $L_4|_{\Inv_4}$ and every other eigenvalue of $L_4$ of modulus $<a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i)--(ii) For $m\le4\le n$ the matrix $G_n$ on $S_m$ is invertible and $\mathrm{Wg}(\cdot,n)$ is the class function solving $\sum_{\tau}n^{\cyc(\tau)}\mathrm{Wg}(\tau^{-1}\pi,n)=[\pi=\mathrm{id}]$. Evaluating~\eqref{eq:B} is then a finite computation in the field $\mathbb Q(d,D)$; the explicit symmetry-adapted $9\times9$ matrix and the invertible change of basis are given in Appendix~\ref{app:grade34matrices} and checked by \texttt{anc/check\_quartic\_blocks.py}. Structurally: at $m=3$ the two $3$-cycles are exchanged by conjugation, so $B$ is a symmetric circulant with eigenvectors $t_{(123)}\pm t_{(132)}$. At $m=4$, label the double transpositions $\alpha_1,\alpha_2,\alpha_3$ and the $4$-cycles $\gamma_i^{\pm1}$ with $\gamma_i^2=\alpha_i$; simultaneous conjugation by $S_4$ permutes the labels $i$ as $S_3$, and inversion $\pi\mapsto\pi^{-1}$ commutes with~\eqref{eq:B} (substitute $\sigma\mapsto\sigma^{-1}$). This gives a similarity decomposition of $B$ into a $2\times2$ block $K$, two copies of a $2\times2$ block $S$, and three equal one-dimensional blocks. The normalization of $K$ is specified by
+\[
+\mathbb E
+\begin{pmatrix}h_4(Mx)\\p_4(Mx)\end{pmatrix}
+=
+K\begin{pmatrix}h_4(x)\\p_4(x)\end{pmatrix},
+\qquad
+h_4(x)=(\Tr x^2)^2,\quad p_4(x)=\Tr x^4.
+\]
+The corresponding action on coefficient columns in the basis $(h_4,p_4)$ uses $K^{\mathsf T}$. The resulting values are
+\[
+\Tr K=a(1+b+e),\qquad\det K=a^2b,\qquad\text{odd scalar }=a\delta,
+\]
+\[
+S=\frac a{n^2-4}\begin{pmatrix}n^2-2d^2-2&-4(d^2-1)/n\\-D(d^2-1)&(n^2-2d^2-2)/d\end{pmatrix},
+\]
+and at $m=3$ the symmetric and alternating eigenvalues are $a\,d^2(D^2-4)/(n^2-4)$ and $a$. We verified these identities, and the full characteristic-polynomial identity in~(ii), symbolically over $\mathbb Q(d,D)$ (after the constant, symmetry-adapted change of basis just described, which we check block-diagonalizes $B$ into blocks of sizes $2,4,3$ with characteristic polynomials $a^2F(t/a)$, $a^4G(t/a)^2$, $(t-a\delta)^3$) with a Weingarten function obtained by solving the class equation above (no character tables), in \texttt{anc/check\_quartic\_blocks.py}; an independent exact evaluation on the $k!\times k!$ matrices is in \texttt{anc/check\_spectrum\_exact.py}. The alternating cubic form is a multiple of $\Tr(x[y,z])$, which is nonzero on the Pauli matrices embedded in $H$, so $a$ survives.
+
+(iii) $F(0)=b\ge0$ and $F(1)=-e<0$ because $dD^2\ge8>6$; so $F$ has one root in $[0,1)$ and one simple root $>1$. The entries of $S$ give $\Tr(S/a)=\tau_*>0$, $\det(S/a)=\delta\ge0$ and a positive product of off-diagonal entries, so the roots of $G$ are real and nonnegative; moreover
+\[
+G(1)=\frac{2(d-1)^2(d+1)}{d(n^2-4)}>0,\qquad 2-\tau_*=\frac{(d-1)(n^2+2d^2+4d-2)}{d(n^2-4)}>0,
+\]
+so both roots of $G$ are $<1$; and $(n^2-4)-d(D^2-4)=(d-1)(dD^2+4)>0$ gives $\delta<1$. Hence $\beta$ is a simple formal eigenvalue and all other formal eigenvalues at $m=4$ are $<a$ in modulus. For survival, note that $\sum_it_{\alpha_i}$ and $\sum_i(t_{\gamma_i}+t_{\gamma_i^{-1}})$ are symmetric under permutations of the inputs (conjugation permutes the $\alpha_i$ and the six $4$-cycles), so they are determined by their diagonals $3(\Tr x^2)^2$ and $6\Tr x^4$. For $D\ge4$ these polynomials are independent on $H$ (evaluate at $\mathrm{diag}(1,-1,0,0,\dots)$ and $\mathrm{diag}(1,1,-1,-1,0,\dots)$), so both eigenvalues of $K$, in particular $\beta$, survive. For $D=2,3$, Newton's identities give $\Tr x^4=\frac12(\Tr x^2)^2$ on $H$, the symmetric sector is one-dimensional, and the action on $h_4=(\Tr x^2)^2$ is $K_{11}+\tfrac12K_{12}$, which equals $15(d+1)/(2(4d^2-1)(2d+3))$ at $D=2$ and $40(2d+1)/(3(9d^2-1)(3d+2))$ at $D=3$; since $b=0$ for $D\in\{2,3\}$, the larger root of $F$ is $1+e$ and both values equal $\beta=a(1+e)$ (verified symbolically in \texttt{anc/check\_quartic\_blocks.py}). In all cases $\beta$ survives, it is simple in $L_4|_{\Inv_4}$ because it is simple in the formal spectrum, and the rest of the spectrum of $L_4$ has modulus $<a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+As in the proof of Theorem~\ref{thm:A}, the spectrum of $T_k$ is the union over grades. Grade $0$: $\{1\}$; grade $1$: $\{0\}$; grade $2$: $\{\mu,0\}$; grade $3$: by Lemma~\ref{lem:grade34}(i), nonzero eigenvalues in $\{a,\,a\,d^2(D^2-4)/(n^2-4)\}$ with $a$ present, and $d^2(D^2-4)<n^2-4$; grade $4$: $\beta$ simple in each of the $\binom k4$ copies, all else of modulus $<a$; grade $m\ge5$: $\rho(L_m)\le\eta(m)\le\eta(5)<\eta(4)=\beta$ by Theorem~\ref{thm:C}. Moreover $a<\beta$ by Lemma~\ref{lem:grade34}(iii) and $\beta=\eta(4)<\eta(2)=\mu$. Thus for $k\ge4$ the eigenvalue $\beta$ occurs only in grade $4$, and Lemma~\ref{lem:singlegrade} gives semisimplicity and multiplicity $\binom k4$; every other eigenvalue except $1,\mu$ lies in grades $3,4$ with modulus $\le a<\beta$, or in grades $\ge5$ with modulus $\le\eta(5)<\beta$. For $k=3$ only grades $\le3$ exist and $a$ occurs once (grade $3$ has a single copy), and for $k=2$ only grades $\le2$. Lemma~\ref{lem:reduction} transfers everything to $C_k^W$.
+\end{proof}
+
+\section{Mutual information across a random gap}\label{sec:MI}
+
+Fix $\tau_{AC}$ and $\mathcal R$ as in Theorem~\ref{thm:D}. Let $\alpha=\tau_A$, $\Delta=\tau-\alpha\otimes\tau_C$, and let $\rho_r$ be the state of $AC$ after $r$ gap channels, $b_r$ its bond marginal and $m_r=\lambda_{\min}(b_r)$. Write $\omega_r$ for the final $AB$ state after readout.
+
+\begin{lemma}[two pathwise bounds]\label{lem:pathwise}
+(i) There are $v\in H\setminus\{0\}$ and $w\in H\setminus\{0\}$, depending only on $(\tau,\mathcal R)$, such that $I_r\ge\frac12\langle w,P_rv\rangle^2$.
+(ii) There is $K_D<\infty$ depending only on $D$ such that $I(A:C)_{\rho_r}\le K_D\|P_r\|^2/m_r$; and for any $r'\le r$, $I_r\le I(A:C)_{\rho_{r'}}$. The bound involving $m_r^{-1}$ is asserted when $m_r>0$; when $m_r=0$, its right-hand side is interpreted as $+\infty$.
+\end{lemma}
+\begin{proof}
+(i) Product observables separate states, so there is a Hermitian contraction $F$ on $A$ with $v:=\Tr_A[(F\otimes I)\Delta]\ne0$ (otherwise $\Tr[(F\otimes E)\Delta]=0$ for all Hermitian $F,E$, as $\Tr_C\Delta=0$ handles $E=I$); and $\Tr v=\Tr(F\alpha)-\Tr(F\alpha)=0$, so $v\in H$. Informativeness gives a Hermitian contraction $G$ on $B$ with $\Pi_H\mathcal R^*(G)=:w\ne0$. Pinsker's inequality in nats and trace duality give
+\[
+I_r\ge\tfrac12\|\omega_r-\omega_A\otimes\omega_B\|_1^2\ge\tfrac12\big|\Tr[(F\otimes G)(\omega_r-\omega_A\otimes\omega_B)]\big|^2=\tfrac12\langle\mathcal R^*(G),\Phi_r\cdots\Phi_1(v)\rangle^2=\tfrac12\langle w,P_rv\rangle^2,
+\]
+since $\omega_r-\omega_A\otimes\omega_B=(\mathrm{id}\otimes\mathcal R\Phi_r\cdots\Phi_1)(\Delta)$ and $\Phi_r\cdots\Phi_1(v)=P_rv\in H$ is orthogonal to the identity part of $\mathcal R^*(G)$.
+(ii) Here $\|\cdot\|_\infty$ denotes the operator norm on matrices and $D_{\mathrm{KL}}$ denotes quantum relative entropy. Pinching in a basis of $C$ gives $\tau\le D\,\alpha\otimes I$. On the support of $\alpha$ put $X_0=(\alpha^{-1/2}\otimes I)\Delta(\alpha^{-1/2}\otimes I)$; then $\|X_0\|_\infty\le D+1$ and $\Tr_CX_0=0$, so $X_0=\sum_iC_i\otimes E_i$ with $\|C_i\|_\infty\le K'_D$. Then $\rho_r-\alpha\otimes b_r=(\alpha^{1/2}\otimes I)X_r(\alpha^{1/2}\otimes I)$ with $X_r=\sum_iC_i\otimes P_rE_i$, so $\|X_r\|_\infty\le K''_D\|P_r\|$. Since $\log t\le t-1$, $D_{\mathrm{KL}}(\rho\|\sigma)\le\Tr[(\rho-\sigma)\sigma^{-1}(\rho-\sigma)]$ for faithful $\sigma$ (diagonalize both operators); with $\sigma=\alpha\otimes b_r$ and cyclicity,
+\[
+I(A:C)_{\rho_r}\le\Tr\big[(\alpha\otimes I)X_r(I\otimes b_r^{-1})X_r\big]\le K_D\,\|X_r\|_\infty^2/m_r ,
+\]
+where $K_D$ depends only on $D$. The second statement is data processing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(i)]
+Let $s=2q$. \emph{Lower bound.} By~\eqref{eq:biinv}, $P_r\overset d=R_2P_rR_1$ with independent Haar rotations $R_1,R_2$. Conditionally on $P_r$, Lemma~\ref{lem:rot} applied to $R_1$ and then, after projecting onto a top singular direction, to $R_2$, gives $\E|\langle w,P_rv\rangle|^s\ge c_s^2|v|^s|w|^st_s(r)\ge c_s^2|v|^s|w|^s\eta(s)^r$. With Lemma~\ref{lem:pathwise}(i), $\E I_r^q\ge2^{-q}c_s^2|v|^s|w|^s\eta(s)^r$.
+
+\emph{Upper bound.} Let $h$, $\varepsilon$, $p=p_\varepsilon$ be as in Lemma~\ref{lem:block}, with $\varepsilon$ chosen so that $p<\eta(s)^h$. Partition the last sites into consecutive disjoint blocks of $h$ sites counted from the output end, and call a block good if $B-\varepsilon\mathcal D$ is CP. On the event that blocks $1,\dots,j$ are bad and block $j+1$ is good, stop after block $j+1$, at site $r-hj$: there $m_{r-hj}\ge\varepsilon/D$, and $P_{r-hj}=\tilde B P_{n}$ with $n=r-h(j+1)$, $\|\tilde B\|\le K_D$. By Lemma~\ref{lem:pathwise}(ii), $I_r^q\le K\|P_n\|^{2q}$ with $K=K(D,q,\varepsilon)$. The prefix $P_n$ is independent of the block events, so the contribution is at most $Kt_s(n)p^j\le Kc_s^{-1}\eta(s)^{r-h}(p/\eta(s)^h)^j$ (with $P_0=I$). If all $\lfloor r/h\rfloor$ blocks are bad, $I_r\le I(A:C)_{\rho_r}\le2S(b_r)\le2\log D$ by data processing, the Araki--Lieb inequality, and $\operatorname{rk} b_r\le D$, with probability $p^{\lfloor r/h\rfloor}\le\eta(s)^{r-h}$. Summing the geometric series gives $\E I_r^q\le C\eta(s)^r$ with $C$ independent of $(\tau,\mathcal R)$.
+
+Finally $\eta(2)=\mu$ and $\eta(4)=\beta$ (Theorem~\ref{thm:C}). Since $d^2a<1$ we have $\mu^2=d^2a\cdot a<a<\beta$, so $(\E I_r)^2=o(\E I_r^2)$ and $\Var I_r\asymp\beta^r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(ii)]
+\emph{Step 1: $\delta>0$.} For a unit $x\in H$, $\E|Mx|^2=\mu<1$ (Lemma~\ref{lem:low}), while $|Mx|^2=1$ when $V=J$ ($\Phi=\mathrm{id}$), hence $|Mx|^2>(1+\mu)/2$ on a neighbourhood of $J$ of positive Haar measure. So $|Mx|^2$ is not almost surely constant and strict Jensen gives $\ell(x):=\E\log|Mx|^2<\log\mu$ (possibly $-\infty$). The integrand is bounded above (all $\|M\|\le K_D$), so $\ell$ is upper semicontinuous by Fatou's lemma, and its supremum $\ell^*$ over the compact unit sphere is attained; thus $\ell^*<\log\mu$.
+
+\emph{Step 2: products.} Fix a unit $e_0$ and put $e_j=P_je_0/|P_je_0|$ (any unit vector if $P_je_0=0$), $\mathcal G_j=\sigma(M_1,\dots,M_j)$. For $K>0$ let $Y_j=\max(\log|M_je_{j-1}|^2,-K)$, which lies in $[-K,\log K_D^2]$, and $\ell_K(x)=\E\max(\log|Mx|^2,-K)$, a continuous function decreasing to $\ell$ as $K\to\infty$; on the compact sphere $\sup\ell_K\downarrow\ell^*$ (if $\ell_K(x_K)\ge c>\ell^*$ for all $K$, a limit point $x_*$ satisfies $\ell_{K_0}(x_*)\ge c$ for all $K_0$, hence $\ell(x_*)\ge c$). Since $\E[Y_j\mid\mathcal G_{j-1}]=\ell_K(e_{j-1})\le\sup\ell_K$ and the martingale differences are bounded, the Azuma--Hoeffding inequality and Borel--Cantelli give, almost surely,
+\[
+\limsup_{r\to\infty}\tfrac1r\log|P_re_0|^2\le\limsup_{r\to\infty}\tfrac1r\textstyle\sum_{j\le r}Y_j\le\sup\ell_K ;
+\] letting $K\to\infty$ along the integers, $\limsup_r\frac1r\log|P_re_0|^2\le\ell^*$ a.s. Applying this to an orthonormal basis and using $\|P_r\|^2\le N\max_i|P_rE_i|^2$, $\limsup_r\frac1r\log\|P_r\|^2\le\ell^*$ a.s.
+
+\emph{Step 3: entropy.} Fix $\varepsilon$ with $p=p_\varepsilon<1$ and let $J_r$ be the number of consecutive bad blocks at the output end, with blocks as in the proof of (i). Then $\Pr(J_r\ge j)\le p^j$, so with $j_r=\lceil3\log r/\log(1/p)\rceil$ Borel--Cantelli gives $J_r<j_r$ for all large $r$, a.s. On that event, as in the proof of (i), $I_r\le K\|P_{n_r}\|^2$ with $n_r=r-h(J_r+1)\ge r-h(j_r+1)$. Since $n_r/r\to1$ and Step 2 applies along $n_r\to\infty$, $\limsup_r\frac1r\log I_r\le\ell^*=\log\mu-\delta$ a.s. The equality $\lim\frac1r\log\E I_r=\log\mu$ is part (i).
+\end{proof}
+
+\begin{remark}[random boundaries and the source's geometry]\label{rem:random}
+If $(\tau,\mathcal R)$ is random, of fixed dimensions, and independent of the gap, Theorem~\ref{thm:D}(i) applies conditionally; the upper constant is uniform and the lower constant $2^{-q}c_s^2\sup_{F,G}|v|^s|w|^s$ is a measurable function of the boundary. If the boundary is correlated and informative with positive probability, then $\E I_r^q\asymp\eta(2q)^r$ after averaging over the boundary too. In the block geometry of~\cite[Result~3]{HBS}, the entrance and readout are produced by further independent Haar sites; correlation and informativeness are open conditions on these sites (their complements are closed), so each holds with positive Haar probability as soon as it holds for one choice of isometries; for instance an entrance isometry with $V|0\rangle=(|0\rangle\otimes|0\rangle+|1\rangle\otimes|1\rangle)/\sqrt2$ correlates the emitted site with the bond, and the readout through the isometry $\sum_ix_i|i\rangle\mapsto\sum_ix_i|i\bmod d\rangle\otimes|i\rangle$ followed by discarding the bond is informative. This yields the unconditional order of magnitude $\Theta(\mu^r)$ of the mean mutual information in that geometry; the limiting prefactor in~\cite[Eq.~(34)]{HBS} is not addressed here.
+\end{remark}
+
+\section{Bond dimension two}\label{sec:D2}
+
+Let $D=2$, so $H\cong\R^3$ (Bloch coordinates) and $\{\mathrm{Ad}_U\}$ acts as the full rotation group $SO(3)$, which is transitive on the unit sphere.
+
+\begin{lemma}[gain law]\label{lem:gain}
+For a unit $e\in H$, $g=|Me|$ has the law of the spacing $u-l$ of the eigenvalues $0<l<u<1$ of $V^*(I_d\otimes|0\rangle\langle0|)V$, whose joint density is proportional to $(u-l)^2[l(1-l)u(1-u)]^{d-2}$. Consequently $\E g^s=\phi_d(s)$ for all real $s>-3$; equivalently $-\log g$ is a sum of independent exponential variables with rates $k\in\mathcal K_d$.
+\end{lemma}
+\begin{proof}
+By right invariance, $|Me|\overset d=|Mu|$ with $u$ uniform on the sphere and independent of $M$, and likewise $|M^{\mathsf T}e|\overset d=|M^{\mathsf T}u|$. For a fixed real $3\times3$ matrix $A=O_1\Sigma O_2^{\mathsf T}$, $|Au|\overset d=|\Sigma u|\overset d=|A^{\mathsf T}u|$. Hence $|Me|\overset d=|M^{\mathsf T}e_z|$. Take $e_z=\sigma_z/\sqrt2$, which has Hilbert--Schmidt norm one, and put $A=V^*(I_d\otimes|0\rangle\langle0|)V$. If $l<u$ are the eigenvalues of $A$, then
+\[
+M^{\mathsf T}e_z
+=\Pi_H\frac{2A-I}{\sqrt2}
+=\frac{2A-(u+l)I}{\sqrt2}.
+\]
+Its eigenvalues are $\pm(u-l)/\sqrt2$, and therefore $|M^{\mathsf T}e_z|=u-l$. The range of $V$ is a Haar distributed $2$-plane in $\C^{2d}$, and the eigenvalues of the compression of the rank-$d$ projector $I_d\otimes|0\rangle\langle0|$ to it form the complex Jacobi ensemble with density proportional to $\prod_i\lambda_i^{d-2}(1-\lambda_i)^{d-2}\,|\lambda_1-\lambda_2|^2$~\cite[Theorem~2.2]{Col05}. The moments follow from the two-variable Selberg integral~\cite{FW08}: with $\alpha=d-1$ and
+$S(c)=\Gamma(\alpha)^2\Gamma(\alpha+c)^2\Gamma(1+2c)/[\Gamma(2\alpha+c)\Gamma(2\alpha+2c)\Gamma(1+c)]$, one has $\E g^s=S(1+s/2)/S(1)$. Write $c=1+s/2$. Applying $\Gamma(z+1)=z\Gamma(z)$ to the three gamma ratios and dividing by the value at $c=1$ gives
+\[
+\frac{S(1+s/2)}{S(1)}
+=\frac{\prod_{j=2}^{d-1}(1+s/(2j))}
+       {\prod_{k=3}^{2d-1}(1+s/k)\,\prod_{j=d}^{2d-2}(1+s/(2j))}
+=\phi_d(s).
+\]
+The numerator cancels the even factors in the consecutive product. Empty products are $1$, and the integrals converge for $s>-3$. The checker \texttt{anc/check\_D2\_gain\_law.py} independently compares the product with exact rational moments and the numerical Selberg ratio. Uniqueness of the Laplace transform gives the last statement.
+\end{proof}
+
+\begin{lemma}[i.i.d.\ gains]\label{lem:iid}
+For a unit $e_0$ put $g_j=|M_je_{j-1}|$ and $e_j=M_je_{j-1}/g_j$. Then $g_1,g_2,\dots$ are i.i.d.\ with the law of Lemma~\ref{lem:gain}, and $e_r$ is uniform on the sphere and independent of $(g_1,\dots,g_r)$. Hence $\log|P_re_0|=S_r:=\sum_{j\le r}\log g_j$.
+\end{lemma}
+\begin{proof}
+Conditionally on $\mathcal G_{j-1}$, $M_j$ is independent and $M_j\overset d=RM_j$ for an independent uniform rotation $R$, so the direction of $M_je_{j-1}$ is uniform and independent of its length, and the length has the law of $g$ by right invariance; $g>0$ a.s.\ because $g$ has a density.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+(i) $t_s(r)\ge\E|P_re_0|^s=\phi_d(s)^r$. Conversely, with $u$ uniform and independent, $|\langle u,x\rangle|$ is uniform on $[0,1]$ for every unit $x$, so $\|P\|^s\le(s+1)\E_u|Pu|^s$; with right invariance, $t_s(r)\le(s+1)\phi_d(s)^r$. Hence $\eta(s)=\phi_d(s)$, and Proposition~\ref{prop:eta}(c) gives $\rho(L_{2q})=\phi_d(2q)$. The asymptotics are immediate from $|\mathcal K_d|=2(d-1)$. Since $\eta(4)=\beta$ (Theorem~\ref{thm:C}), $\phi_d(4)=\beta$ (also checked exactly for $d\le40$).
+
+(ii) Lower bound: by Lemma~\ref{lem:pathwise}(i) with $e_0=v/|v|$, $I_r\ge\frac12|v|^2|w|^2e^{2S_r}\cos^2\theta_r$, where $\cos\theta_r=\langle w/|w|,e_r\rangle$ is uniform on $[-1,1]$ (Archimedes) and independent of $S_r$. As $\sum_r\Pr(|\cos\theta_r|<r^{-2})=\sum_rr^{-2}<\infty$, a.s.\ $\log I_r\ge2S_r-4\log r-C$ eventually. Upper bound: by Lemma~\ref{lem:pathwise}(ii), $I_r\le K\|P_r\|^2/m_r$. By right invariance $(\|P_r\|,|P_re_0|)\overset d=(\|P_r\|,|P_ru|)$ with $u$ uniform and independent, and $|P_ru|\ge\|P_r\|\,|\langle u,x_{\rm top}\rangle|$, so $\Pr(\|P_r\|>r^2|P_re_0|)\le r^{-2}$. For the marginal, a top eigenvector $\psi$ of $b_{r-1}$ has eigenvalue $\ge\frac12$, so $b_r\ge\frac12\Phi_r(|\psi\rangle\langle\psi|)$; conditionally on the past, $V_r\psi$, with $V_r$ the $r$th isometry, is uniform on the unit sphere of $\C^d\otimes\C^2$, so the smaller eigenvalue $x$ of $\Phi_r(|\psi\rangle\langle\psi|)$ has density proportional to $(1-2x)^2[x(1-x)]^{d-2}$ on $[0,\frac12]$~\cite{ZS01}, whence $\Pr(m_r<t)\le C_dt$. Borel--Cantelli with $t=r^{-2}$ gives a.s.\ $\log I_r\le2S_r+6\log r+C$ eventually. Thus $\log I_r=2S_r+O(\log r)$ a.s., and the strong law and the central limit theorem for the i.i.d.\ variables $2\log g_j$, with mean $-2\sum_{k}k^{-1}=-a_d$ and variance $4\sum_kk^{-2}=v_d$ (Lemma~\ref{lem:gain}), give the claims. Strict Jensen gives $-a_d=\E\log g^2<\log\E g^2=\log\mu$.
+
+(iii) Let $\Lambda(q)=\log\phi_d(2q)$, finite for $q>-3/2$ and strictly convex. Upper bound: by Markov's inequality and Theorem~\ref{thm:D}(i) for real $q>0$, $\Pr(\log I_r\ge rx)\le e^{-rqx}\E I_r^q\le Ce^{-r(qx-\Lambda(q))}$. Lower bound: on the event $\{|\cos\theta_r|\ge\frac12\}$, which has probability $\frac12$ and is independent of $S_r$, $I_r\ge c\,e^{2S_r}$; so for $\delta'>0$ and large $r$, $\Pr(\log I_r\ge rx)\ge\frac12\Pr(2S_r/r\ge x+\delta')$. Cram\'er's theorem~\cite{DZ} for the i.i.d.\ variables $2\log g_j$, whose log-moment generating function is $\Lambda$, gives the rate $\sup_{q\ge0}\{q(x+\delta')-\Lambda(q)\}$ for $x+\delta'\in(-a_d,0)$ (above the mean, the Legendre transform is attained at $q\ge0$); let $\delta'\downarrow0$ using continuity of this convex function on $(-a_d,0)$.
+\end{proof}
+
+\section{Computational checks and numerical illustrations}\label{sec:numerics}
+
+All scripts are in \texttt{anc/} and are run by \texttt{anc/run\_all.sh}; outputs and SHA-256 sums are included. We separate exact computations, which certify finite statements, from floating-point and Monte Carlo checks, which are illustrations.
+
+\smallskip\noindent\emph{Exact (rational or symbolic).}
+\begin{itemize}[leftmargin=1.3em]
+\item \texttt{check\_quartic\_blocks.py}: the Weingarten function of $S_m$, $m\le4$, by solving the class equation symbolically; the formal blocks at $m=2,3,4$; the identity of Lemma~\ref{lem:grade34}(ii) in $\mathbb Q(d,D)[t]$; the entries of $K,S$ and the odd scalar; the root-location identities; the surviving scalars at $D=2,3$.
+\item \texttt{check\_spectrum\_exact.py}: for $18$ fixtures $(k,d,D)$ with $k\le5$, including the singular order $(5,2,2)$ with the exact Moore--Penrose inverse, exact ranks of $C_k-\lambda$ and $(C_k-\lambda)^2$ certify that $1$, $\mu$, $a$ ($k=3$) and $\beta$ (when rational, $k\ge4$) are semisimple with multiplicities $1,\binom k2,1,\binom k4$; the remaining eigenvalues are then located in floating point below the third one. It also checks the column $C_5e_{\rm id}=e_{\rm id}-\mathrm{sgn}/120$.
+\item \texttt{check\_D2\_gain\_law.py}: exact Jacobi integrals versus $\phi_d$; $\phi_d(2)=\mu$ and $\phi_d(4)=\beta$ for $d\le40$; $a_2=7/6$, $v_2=25/36$.
+\end{itemize}
+\noindent\emph{Floating point and Monte Carlo (numerical only).}
+\begin{itemize}[leftmargin=1.3em]
+\item \texttt{check\_numeric\_spectra.py}: spectra of $C_k$ for $k\le6$ and several $(d,D)$, including singular orders; the three leading distinct eigenvalues and multiplicities agree with Theorems~\ref{thm:A}--\ref{thm:B}; a random generalized inverse $W$ leaves the nonzero spectrum unchanged.
+\item \texttt{check\_haar\_mc.py}: sampled Haar isometries confirm $\E|Mx|^2=\mu$, the gain moments at $D=2$, the quartic eigenvalue $\beta$ at $D=2,3,4$; long products give $2\lambda\approx-1.166$ at $(2,2)$ (exact value $-7/6$), $2\lambda\approx-0.865$ at $(2,3)$ against $\log\mu\approx-0.783$, and $2\lambda\approx-1.305$ at $(3,3)$ against $\log\mu\approx-1.204$, where $\lambda$ is the top Lyapunov exponent of $(M_j)$; for $d=D=2$ circuits of length $r\le10$ the pathwise bounds of Lemma~\ref{lem:pathwise} hold on every sample and the ratio of successive sample means of $I_r$ is close to $2/5$.
+\end{itemize}
+
+\section{Further statements from the working notes that are not proved here}\label{sec:open}
+
+The notes behind this paper contain further results, each reviewed only by an AI model. We have not re-derived them and make no claim for them here; we list them so that the boundary of the present paper is explicit.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Sharp power law at all $D$.} For fixed $d,D\ge2$, $c\,m^{-2(D-1)(d-1)}\le\rho(L_m)\le C\,m^{-2(D-1)(d-1)}$ for all large $m$, both parities. Theorem~\ref{thm:E}(i) proves the even-order case at $D=2$ with the exact function $\phi_d$.
+\item \emph{Leading constants.} $m^4\rho(L_m)\to8640$ at $(d,D)=(2,3)$; $m^8\rho(L_m)\to650\,280\,960$ at $(3,3)$; corresponding statements at $D=3$, $d\ge4$, with even coefficients exceeding the interior kernel mass.
+\item \emph{Odd qubit blocks.} At $D=2$ and odd $m\ge3$, an exact radius with a semisimple peripheral eigenvalue of multiplicity $\binom{m-1}2$.
+\item \emph{Typical rate at general $D$.} Almost surely $\frac1r\log I_r\to2\lambda$ with a nondegenerate central limit theorem (via small-ball estimates and the Benoist--Quint theorem~\cite{BQ}), and an explicit lower bound on $\log\mu-2\lambda$. Theorem~\ref{thm:D}(ii) proves the one-sided inequality.
+\item \emph{Mean expansions.} $\E I_r=K\mu^r+O(q^r)$ with $K>0$ and $q<\mu$ for fixed boundary geometries, and at $d=D=2$ explicit further correction terms with rates $3/14$, $1/5$, $3/20$, $2/15$ and closed-form amplitudes; a positive $\beta^r$ correction at $D=3$ for a measurement at site 1.
+\end{enumerate}
+Open problems that remain open also in the notes include: the leading constants of $\rho(L_m)$ for $D\ge4$; the typical exponent and variance in closed form for $D\ge3$; the fast-decay tail $x<-a_d$ in Theorem~\ref{thm:E}(iii).
+
+\subsection*{Credits}
+The problem, the matrix~\eqref{eq:Ck}, the low-order verification and the numerical evidence through $k=7$ are due to Haag, Baccari and Styliaris~\cite{HBS,HBScode}. The support block decomposition for Haar channel moments is due to Duschenes, Garc\'ia-Mart\'in, Holmes and Cerezo~\cite{DGHC}. The following are related work, not priority attributions. The two-copy covariance on traceless inputs is a specialization of~\cite[App.~D, Lemma~4, Eq.~(D1)]{Kuk}; the moment of contraction of a fixed channel is studied in~\cite{IF}; trace-norm contraction exponents of channel products appear in~\cite{Path}; spectra of sampled MPS transfer matrices are studied in~\cite{Loio}. We use the Jacobi compression law in \cite[Theorem~2.2]{Col05}, Selberg's integral as reviewed in \cite{FW08}, and the induced-state eigenvalue density in \cite[Eq.~(3.6)]{ZS01}. The latter reference also discusses earlier contributions by Hall and by Lloyd and Pagels. Classical references on products of random matrices include \cite{FK60,CN84}.
+
+\subsection*{AI-use statement}
+This work was produced with substantial AI assistance. The candidate problem was suggested by ChatGPT (GPT-6 Pro) in a literature-scouting conversation. The working notes (32 rounds of proof drafts and exact checking scripts) were written by OpenAI Codex running the GPT-6.2-Sol model, and each round was reviewed by a separate GPT-6.2-Sol instance acting as referee; a research-direction memo was written by Anthropic's Claude (Fable 5.2, on claude.ai). This manuscript, its re-derivations, the choice of proofs and the ancillary scripts in \texttt{anc/} were prepared by Anthropic's Claude (Opus 5.5, in Claude Code) from those notes, without web access. All AI checks described here, including the model referee reports, are \emph{not} human peer review. The mathematical claims are the responsibility of the author.
+
+\appendix
+\section{Explicit matrices for Lemma~\ref{lem:grade34}}\label{app:grade34matrices}
+Use one-line notation in the derangement order $2143$, $2341$, $2413$, $3142$, $3412$, $3421$, $4123$, $4312$, $4321$.
+With $g=(D^2-1)/[(n^2-1)(n^2-4)(n^2-9)]$, the formal grade-four matrix is
+\[
+B=g \begin{pmatrix}
+b_{1} & b_{2} & b_{2} & b_{2} & b_{3} & b_{4} & b_{2} & b_{4} & b_{3} \\
+b_{5} & b_{6} & b_{7} & b_{7} & b_{8} & b_{7} & b_{9} & b_{7} & b_{5} \\
+b_{5} & b_{7} & b_{6} & b_{9} & b_{5} & b_{7} & b_{7} & b_{7} & b_{8} \\
+b_{5} & b_{7} & b_{9} & b_{6} & b_{5} & b_{7} & b_{7} & b_{7} & b_{8} \\
+b_{3} & b_{4} & b_{2} & b_{2} & b_{1} & b_{2} & b_{4} & b_{2} & b_{3} \\
+b_{8} & b_{7} & b_{7} & b_{7} & b_{5} & b_{6} & b_{7} & b_{9} & b_{5} \\
+b_{5} & b_{9} & b_{7} & b_{7} & b_{8} & b_{7} & b_{6} & b_{7} & b_{5} \\
+b_{8} & b_{7} & b_{7} & b_{7} & b_{5} & b_{9} & b_{7} & b_{6} & b_{5} \\
+b_{3} & b_{2} & b_{4} & b_{4} & b_{3} & b_{2} & b_{2} & b_{2} & b_{1}
+\end{pmatrix} .
+\]
+The entries are
+\[
+\begin{aligned}
+b_{1}&=- d^{2} n^{2} + 14 d^{2} + n^{4} - 12 n^{2} + 22 , \\
+b_{2}&=- \frac{\left(d - 1\right) \left(d + 1\right) \left(n^{2} + 6\right)}{n} , \\
+b_{3}&=\left(d - 1\right) \left(d + 1\right) \left(n - 2\right) \left(n + 2\right) , \\
+b_{4}&=- \frac{3 \left(d - 1\right) \left(d + 1\right) \left(n - 2\right) \left(n + 2\right)}{n} , \\
+b_{5}&=\frac{\left(d - 1\right) \left(d + 1\right) \left(D^{2} n^{2} - 4 D^{2} - n^{2} - 6\right)}{D} , \\
+b_{6}&=\frac{5 d^{4} - 5 d^{2} n^{2} + 25 d^{2} + n^{4} - 8 n^{2} + 6}{d} , \\
+b_{7}&=- \frac{\left(d - 1\right) \left(d + 1\right) \left(- 5 d^{2} + 2 n^{2} - 3\right)}{d} , \\
+b_{8}&=- \frac{\left(d - 1\right) \left(d + 1\right) \left(- 5 D^{2} + n^{2} + 6\right)}{D} , \\
+b_{9}&=- \frac{\left(d - 1\right) \left(d + 1\right) \left(- 5 d^{2} + n^{2} + 6\right)}{d} .
+\end{aligned}
+\]
+The columns of the following matrix give the symmetry-adapted basis in the same derangement order:
+\[
+P=\begin{pmatrix}
+1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & -1 & 0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 & 0 & -1 & 0 & 0 & 1 \\
+0 & 1 & 0 & 0 & 0 & -1 & 0 & 0 & -1 \\
+1 & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 \\
+0 & 1 & 0 & 0 & -1 & 0 & 0 & -1 & 0 \\
+0 & 1 & 0 & 0 & 1 & 1 & -1 & 0 & 0 \\
+1 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 0
+\end{pmatrix} .
+\]
+The checker verifies that $P$ is invertible and that $P^{-1}BP$ has blocks of dimensions $2,4,3$.
+
+\begin{thebibliography}{99}
+\bibitem{HBS} D.~Haag, F.~Baccari, G.~Styliaris, \emph{Typical correlation length of sequentially generated tensor network states}, PRX Quantum \textbf{4}, 030330 (2023); arXiv:2301.04624.
+\bibitem{HBScode} D.~Haag et al., companion code for \emph{Typical correlation length of sequentially generated tensor network states}, \url{https://github.com/denialhaag/sequential}, including \texttt{notebooks/analytical\_evidence.nb} and \texttt{notebooks/numerical\_evidence.nb} (accessed 30 November 2026).
+\bibitem{DGHC} M.~Duschenes, D.~Garc\'ia-Mart\'in, Z.~Holmes, M.~Cerezo, \emph{Moments of quantum channel ensembles}, PRX Quantum \textbf{7}, 033050 (2026); arXiv:2511.12700; doi:10.1103/grdp-jph9.
+\bibitem{Wei} D.~Weingarten, \emph{Asymptotic behavior of group integrals in the limit of infinite rank}, J. Math. Phys. \textbf{19}, 999--1001 (1978).
+\bibitem{Col03} B.~Collins, \emph{Moments and cumulants of polynomial random variables on unitary groups, the Itzykson--Zuber integral, and free probability}, Int. Math. Res. Not. \textbf{2003}(17), 953--982 (2003).
+\bibitem{CS06} B.~Collins, P.~\'Sniady, \emph{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group}, Comm. Math. Phys. \textbf{264}, 773--795 (2006); arXiv:math-ph/0402073.
+\bibitem{Col05} B.~Collins, \emph{Product of random projections, Jacobi ensembles and universality problems arising from free probability}, Probab. Theory Related Fields \textbf{133}, 315--344 (2005); arXiv:math/0406560.
+\bibitem{FW08} P.~J.~Forrester, S.~O.~Warnaar, \emph{The importance of the Selberg integral}, Bull. Amer. Math. Soc. (N.S.) \textbf{45}, 489--534 (2008); arXiv:0710.3981.
+\bibitem{ZS01} K.~\.Zyczkowski, H.-J.~Sommers, \emph{Induced measures in the space of mixed quantum states}, J. Phys. A: Math. Gen. \textbf{34}, 7111--7125 (2001); arXiv:quant-ph/0012101.
+\bibitem{Fla51} H.~Flanders, \emph{Elementary divisors of $AB$ and $BA$}, Proc. Amer. Math. Soc. \textbf{2}, 871--874 (1951).
+\bibitem{Mit} B.~S.~Mityagin, \emph{The zero set of a real analytic function}, Math. Notes \textbf{107}, 529--530 (2020); arXiv:1512.07276.
+\bibitem{OM} M.~Ogura, C.~F.~Martin, \emph{A limit formula for joint spectral radius with $p$-radius of probability distributions}, Linear Algebra Appl. \textbf{458}, 605--625 (2014); arXiv:1401.3026.
+\bibitem{GQ} S.~Gaubert, Z.~Qu, \emph{Dobrushin's ergodicity coefficient for Markov operators on cones}, Integral Equations Operator Theory \textbf{81}, 127--150 (2015); arXiv:1307.4649.
+\bibitem{MS21} R.~Movassagh, J.~Schenker, \emph{Theory of ergodic quantum processes}, Phys. Rev. X \textbf{11}, 041001 (2021); arXiv:2004.14397.
+\bibitem{MS22} R.~Movassagh, J.~Schenker, \emph{An ergodic theorem for quantum processes with applications to matrix product states}, Comm. Math. Phys. \textbf{395}, 1175--1196 (2022); arXiv:1909.11769.
+\bibitem{GOZ} S.~Garnerone, T.~R.~de Oliveira, P.~Zanardi, \emph{Typicality in random matrix product states}, Phys. Rev. A \textbf{81}, 032336 (2010).
+\bibitem{HBRE} J.~Haferkamp, C.~Bertoni, I.~Roth, J.~Eisert, \emph{Emergent statistical mechanics from properties of disordered random matrix product states}, PRX Quantum \textbf{2}, 040308 (2021).
+\bibitem{CPV} A.~Crisanti, G.~Paladin, A.~Vulpiani, \emph{Products of Random Matrices in Statistical Physics}, Springer Series in Solid-State Sciences, Vol.~104 (Springer, Berlin, Heidelberg, 1993).
+\bibitem{FK60} H.~Furstenberg, H.~Kesten, \emph{Products of random matrices}, Ann. Math. Statist. \textbf{31}, 457--469 (1960).
+\bibitem{CN84} J.~E.~Cohen, C.~M.~Newman, \emph{The stability of large random matrices and their products}, Ann. Probab. \textbf{12}, 283--310 (1984).
+\bibitem{BQ} Y.~Benoist, J.-F.~Quint, \emph{Central limit theorem for linear groups}, Ann. Probab. \textbf{44}, 1308--1340 (2016); doi:10.1214/15-AOP1002.
+\bibitem{DZ} A.~Dembo, O.~Zeitouni, \emph{Large Deviations Techniques and Applications}, 2nd ed. (Springer, New York, 1998).
+\bibitem{Kuk} R.~Kukulski, I.~Nechita, \L.~Pawela, Z.~Pucha\l{}a, K.~\.Zyczkowski, \emph{Generating random quantum channels}, J. Math. Phys. \textbf{62}, 062201 (2021); arXiv:2011.02994.
+\bibitem{IF} R.~Ibarrondo, D.~Stilck Fran\c{c}a, \emph{Average contraction coefficients of quantum channels}, arXiv:2508.08214 (2025).
+\bibitem{Path} L.~Pathirana, \emph{Asymptotic replacement for quantum channel products with applications to inhomogeneous matrix product states}, arXiv:2605.00157 (2026).
+\bibitem{Loio} H.~L\'oio, G.~Cecile, S.~Gopalakrishnan, G.~Lami, J.~De Nardis, \emph{Correlations, spectra and entanglement transitions in ensembles of matrix product states}, arXiv:2412.14261v2 (2025).
+\end{thebibliography}
+
+\end{document}

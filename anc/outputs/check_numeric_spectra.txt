@@ -1,0 +1,35 @@
+PASS d=2 D=2 k=2: top distinct (value, mult) = (1.0000000000, 1), (0.4000000000, 1); next |lambda| = 0.000000
+PASS d=2 D=2 k=3: top distinct (value, mult) = (1.0000000000, 1), (0.4000000000, 3), (0.2000000000, 1); next |lambda| = 0.000000
+PASS d=2 D=2 k=4: top distinct (value, mult) = (1.0000000000, 1), (0.4000000000, 6), (0.2142857143, 1); next |lambda| = 0.200000
+PASS d=2 D=2 k=5 singular: top distinct (value, mult) = (1.0000000000, 1), (0.4000000000, 10), (0.2142857143, 5); next |lambda| = 0.200000
+PASS    generalized inverse W' (|GW'G-G| = 2.1e-10): same nonzero spectrum
+PASS d=2 D=2 k=6 singular: top distinct (value, mult) = (1.0000000000, 1), (0.4000000000, 15), (0.2142857143, 15); next |lambda| = 0.200000
+PASS    generalized inverse W' (|GW'G-G| = 3.0e-08): same nonzero spectrum
+PASS d=2 D=3 k=2: top distinct (value, mult) = (1.0000000000, 1), (0.4571428571, 1); next |lambda| = 0.000000
+PASS d=2 D=3 k=3: top distinct (value, mult) = (1.0000000000, 1), (0.4571428571, 3), (0.2285714286, 1); next |lambda| = 0.142857
+PASS d=2 D=3 k=4: top distinct (value, mult) = (1.0000000000, 1), (0.4571428571, 6), (0.2380952381, 1); next |lambda| = 0.228571
+PASS d=2 D=3 k=5: top distinct (value, mult) = (1.0000000000, 1), (0.4571428571, 10), (0.2380952381, 5); next |lambda| = 0.228571
+PASS    generalized inverse W' (|GW'G-G| = 1.8e-08): same nonzero spectrum
+PASS d=2 D=3 k=6: top distinct (value, mult) = (1.0000000000, 1), (0.4571428571, 15), (0.2380952381, 15); next |lambda| = 0.228571
+PASS d=3 D=2 k=2: top distinct (value, mult) = (1.0000000000, 1), (0.2571428571, 1); next |lambda| = 0.000000
+PASS d=3 D=2 k=3: top distinct (value, mult) = (1.0000000000, 1), (0.2571428571, 3), (0.0857142857, 1); next |lambda| = 0.000000
+PASS d=3 D=2 k=4: top distinct (value, mult) = (1.0000000000, 1), (0.2571428571, 6), (0.0952380952, 1); next |lambda| = 0.085714
+PASS d=3 D=2 k=5: top distinct (value, mult) = (1.0000000000, 1), (0.2571428571, 10), (0.0952380952, 5); next |lambda| = 0.085714
+PASS d=3 D=2 k=6: top distinct (value, mult) = (1.0000000000, 1), (0.2571428571, 15), (0.0952380952, 15); next |lambda| = 0.085714
+PASS d=3 D=3 k=2: top distinct (value, mult) = (1.0000000000, 1), (0.3000000000, 1); next |lambda| = 0.000000
+PASS d=3 D=3 k=3: top distinct (value, mult) = (1.0000000000, 1), (0.3000000000, 3), (0.1000000000, 1); next |lambda| = 0.058442
+PASS d=3 D=3 k=4: top distinct (value, mult) = (1.0000000000, 1), (0.3000000000, 6), (0.1060606061, 1); next |lambda| = 0.100000
+PASS d=3 D=3 k=5: top distinct (value, mult) = (1.0000000000, 1), (0.3000000000, 10), (0.1060606061, 5); next |lambda| = 0.100000
+PASS d=3 D=3 k=6: top distinct (value, mult) = (1.0000000000, 1), (0.3000000000, 15), (0.1060606061, 15); next |lambda| = 0.100000
+PASS d=2 D=4 k=2: top distinct (value, mult) = (1.0000000000, 1), (0.4761904762, 1); next |lambda| = 0.000000
+PASS d=2 D=4 k=3: top distinct (value, mult) = (1.0000000000, 1), (0.4761904762, 3), (0.2380952381, 1); next |lambda| = 0.190476
+PASS d=2 D=4 k=4: top distinct (value, mult) = (1.0000000000, 1), (0.4761904762, 6), (0.2451106480, 1); next |lambda| = 0.238095
+PASS d=2 D=4 k=5: top distinct (value, mult) = (1.0000000000, 1), (0.4761904762, 10), (0.2451106480, 5); next |lambda| = 0.238095
+PASS d=2 D=4 k=6: top distinct (value, mult) = (1.0000000000, 1), (0.4761904762, 15), (0.2451106480, 15); next |lambda| = 0.238095
+PASS d=4 D=2 k=2: top distinct (value, mult) = (1.0000000000, 1), (0.1904761905, 1); next |lambda| = 0.000000
+PASS d=4 D=2 k=3: top distinct (value, mult) = (1.0000000000, 1), (0.1904761905, 3), (0.0476190476, 1); next |lambda| = 0.000000
+PASS d=4 D=2 k=4: top distinct (value, mult) = (1.0000000000, 1), (0.1904761905, 6), (0.0541125541, 1); next |lambda| = 0.047619
+PASS d=4 D=2 k=5: top distinct (value, mult) = (1.0000000000, 1), (0.1904761905, 10), (0.0541125541, 5); next |lambda| = 0.047619
+PASS d=4 D=2 k=6: top distinct (value, mult) = (1.0000000000, 1), (0.1904761905, 15), (0.0541125541, 15); next |lambda| = 0.047619
+
+failures = 0
